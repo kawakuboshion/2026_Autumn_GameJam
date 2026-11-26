@@ -8,7 +8,7 @@ public class Ranking_Control : MonoBehaviour
     [SerializeField] private GameObject _Parent;
     [Header("Object Pool Settings")]
     [SerializeField] private GameObject _Record_Object_Prefab;
-    [SerializeField] private int max_Rank = 10;
+    [SerializeField,Range(1, 100)] private int max_Rank = 10;
     //Recordオブジェクトのリスト
     private readonly List<GameObject> record_Objects = new List<GameObject>();
     public float Record_Time { get; private set; }

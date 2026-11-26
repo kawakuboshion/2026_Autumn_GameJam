@@ -8,6 +8,8 @@ public class Result_Input : MonoBehaviour
     [SerializeField] private Text _RemainingTime_Text;
     [SerializeField] private InputField _NameInput;
     [SerializeField] private Text _NewRecord_Text;
+    [Header("BackButton")]
+    [SerializeField] private Button _BackButton;
     [Header("Ranking Control")]
     [SerializeField] private Ranking_Control _Ranking_Control;
     [Header("Debug")]
@@ -19,27 +21,27 @@ public class Result_Input : MonoBehaviour
         _TimeManager = FindFirstObjectByType<TimeManager>();
 
         UpdateRremainingTime();
-
+        _NameInput.ActivateInputField();
     }
     private void Update()
     {
-        //var keyboard = Keyboard.current;
-        //if (!_NameInput.IsActive())
-        //{
-        //    if (keyboard.f1Key.wasPressedThisFrame)
-        //    {
-        //        _NameInput.gameObject.SetActive(true);
-        //        _NameInput.ActivateInputField();
-        //        _NameInput.text = "";
-        //        UpdateRremainingTime();
-        //    }
-        //}
+        var keyboard = Keyboard.current;
+        if (!_NameInput.IsActive())
+        {
+            if (keyboard.f1Key.wasPressedThisFrame)
+            {
+                _NameInput.gameObject.SetActive(true);
+                _NameInput.ActivateInputField();
+                _NameInput.text = "";
+                UpdateRremainingTime();
+            }
+        }
     }
     private float _remainingTime;
     private string _playerName;
 
     //残り時間受け取り
-    public void SetRemainingTime(float seconds)
+    private void SetRemainingTime(float seconds)
     {
         _remainingTime = seconds;
         _RemainingTime_Text.text = $"{seconds:F2}";
@@ -93,6 +95,7 @@ public class Result_Input : MonoBehaviour
         {
             _Ranking_Control.UpdateRanking(test, _playerName);
         }
+        _BackButton.gameObject.SetActive(true);
     }
     //public void Test()
     //{

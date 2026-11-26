@@ -19,7 +19,6 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -27,6 +26,9 @@ public class AudioManager : MonoBehaviour
         audioSource.loop = true;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+
+        // 最初のシーンの BGM を鳴らす
+        OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
     // シーンが読み込まれたら、シーン名に合わせて BGM を切り替える
@@ -36,7 +38,7 @@ public class AudioManager : MonoBehaviour
         {
             PlayBGM(titleBGM);
         }
-        else if (scene.name == "GameScene")
+        else if (scene.name == "agari")
         {
             PlayBGM(gameBGM);
         }
@@ -50,7 +52,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlayBGM(AudioClip clip)
     {
-        // 同じ曲が流れているときは最初からやりd直さない
+        // 同じ曲が流れているときは最初からやり直さない
         if (audioSource.clip == clip) return;
         audioSource.clip = clip;
         audioSource.Play();

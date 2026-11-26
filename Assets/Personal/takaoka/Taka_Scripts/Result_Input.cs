@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class Result_Input : MonoBehaviour
@@ -8,6 +8,7 @@ public class Result_Input : MonoBehaviour
     [SerializeField] private Text _RemainingTime_Text;
     [SerializeField] private InputField _NameInput;
     [SerializeField] private Text _NewRecord_Text;
+    [SerializeField] private Scrollbar _Scrollbar;
     [Header("BackButton")]
     [SerializeField] private Button _BackButton;
     [Header("Ranking Control")]
@@ -36,6 +37,10 @@ public class Result_Input : MonoBehaviour
         //        UpdateRremainingTime();
         //    }
         //}
+        if(!_NameInput.IsActive())
+        {
+            EventSystem.current.SetSelectedGameObject(_Scrollbar.gameObject);
+        }
     }
     private float _remainingTime;
     private string _playerName;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Ranking_Control : MonoBehaviour
@@ -8,6 +9,8 @@ public class Ranking_Control : MonoBehaviour
     [SerializeField] private GameObject _Parent;
     [Header("Object Pool Settings")]
     [SerializeField] private GameObject _Record_Object_Prefab;
+    [SerializeField] private ScrollRect _ScrollRect;
+    [SerializeField,Range(0.1f,1f)] private float _ScrollSpeed = 0.5f;
     [SerializeField,Range(1, 100)] private int max_Rank = 10;
     //Recordオブジェクトのリスト
     private readonly List<GameObject> record_Objects = new List<GameObject>();
@@ -16,6 +19,19 @@ public class Ranking_Control : MonoBehaviour
     private void Start()
     {
        SetRecord();
+    }
+    private void Update()
+    {
+        var keyboard = Keyboard.current;
+        float next;
+        if (keyboard.wKey.isPressed)
+        {
+            next = Mathf.Clamp01(_ScrollRect.verticalNormalizedPosition + _ScrollSpeed * Time.deltaTime);
+        }
+        if (keyboard.sKey.isPressed)
+        {
+            next = Mathf.Clamp01(_ScrollRect.verticalNormalizedPosition - _ScrollSpeed * Time.deltaTime);
+        }
     }
     private void SetRecord()
     {

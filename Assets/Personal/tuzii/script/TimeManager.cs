@@ -33,6 +33,11 @@ public class TimeManager : MonoBehaviour
     public event Action TimeUp;
 
     /// <summary>
+    /// 制限時間が増えたときに通知する (引数は増えた秒数)
+    /// </summary>
+    public event Action<float> TimeAdded;
+
+    /// <summary>
     /// 経過時間
     /// </summary>
     public float ElapsedTime { get; private set; }
@@ -133,6 +138,7 @@ public class TimeManager : MonoBehaviour
     private void AddTime(float seconds)
     {
         TimeLimit += seconds;
+        TimeAdded?.Invoke(seconds);
     }
 
     /// <summary>

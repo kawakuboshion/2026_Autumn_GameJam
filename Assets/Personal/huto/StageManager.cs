@@ -8,10 +8,12 @@ public sealed class StageManager : MonoBehaviour
     [SerializeField] private Transform _player;
     [SerializeField] private Transform _stageOrigin;
     [SerializeField] private UnityEvent _onAllStagesCleared = new UnityEvent();
+    [SerializeField] private TimeManager _timeManager;
 
     private StagePrefab _currentStage;
     private int _stageIndex;
     private bool _advanceRequested;
+    private bool _isTransitioning;
 
     private void Start()
     {
@@ -32,30 +34,47 @@ public sealed class StageManager : MonoBehaviour
         }
 
         LoadCurrentStage();
+        _timeManager.StartMeasurement();
     }
 
     private void Update()
     {
-        if (!_advanceRequested)
+        if (!_advanceRequested || _isTransitioning)
         {
             return;
         }
 
         _advanceRequested = false;
+        _currentStage.Goal.Reached -= RequestAdvance;
 
         if (_stageIndex == _stagePrefabs.Count - 1)
         {
-            _currentStage.Goal.Reached -= RequestAdvance;
             _onAllStagesCleared.Invoke();
             return;
         }
 
-        _currentStage.Goal.Reached -= RequestAdvance;
-        _currentStage.gameObject.SetActive(false);
-        Destroy(_currentStage.gameObject);
+        FadeManager fadeManager = FadeManager.Instance;
+        if (fadeManager == null)
+        {
+            Debug.LogWarning("FadeManager が見つからないため、そのまま次のステージに進みます。", this);
+            SwitchToNextStage();
+            return;
+        }
 
-        _stageIndex++;
-        LoadCurrentStage();
+        _isTransitioning = true;
+        _timeManager.Pause();
+
+        fadeManager.FadePanel(isFadeIN: false, onComplate: () =>
+        {
+            SwitchToNextStage();
+
+            fadeManager.FadePanel(isFadeIN: true, onComplate: () =>
+            {
+                _isTransitioning = false;
+                _timeManager.OnStageCleared();
+                _timeManager.Resume();
+            });
+        });
     }
 
     private void LoadCurrentStage()
@@ -71,6 +90,15 @@ public sealed class StageManager : MonoBehaviour
     private void RequestAdvance()
     {
         _advanceRequested = true;
+    }
+
+    private void SwitchToNextStage()
+    {
+        _currentStage.gameObject.SetActive(false);
+        Destroy(_currentStage.gameObject);
+
+        _stageIndex++;
+        LoadCurrentStage();
     }
 
     private void PlacePlayer(Transform spawnPoint)

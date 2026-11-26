@@ -6,16 +6,15 @@ public class Record_Object : MonoBehaviour
     private int rank;
     private int seconds;
     private string player_Name;
-    [SerializeField] private Text rank_Text;
-    [SerializeField] private Text seconds_Text;
-    [SerializeField] private Text player_Name_Text;
-
+    [SerializeField] private Text _Rank_Text;
+    [SerializeField] private Text _Seconds_Text;
+    [SerializeField] private Text _Player_Name_Text;
 
     private void Awake()
     {
-        rank_Text = this.gameObject.transform.Find("Rank").GetComponent<Text>();
-        player_Name_Text = this.gameObject.transform.Find("Name").GetComponent<Text>();
-        seconds_Text = this.gameObject.transform.Find("Time").GetComponent<Text>();
+        _Rank_Text = this.gameObject.transform.Find("Rank").GetComponent<Text>();
+        _Player_Name_Text = this.gameObject.transform.Find("Name").GetComponent<Text>();
+        _Seconds_Text = this.gameObject.transform.Find("Time").GetComponent<Text>();
     }
     public void SetRecord(int rank, string player_Name, int seconds)
     {
@@ -23,13 +22,31 @@ public class Record_Object : MonoBehaviour
         this.player_Name = player_Name;
         this.seconds = seconds;
         
-        rank_Text.text = rank.ToString();
-        player_Name_Text.text = player_Name;
-        seconds_Text.text = seconds.ToString();
+        _Rank_Text.text = rank.ToString();
+        _Player_Name_Text.text = player_Name;
+        _Seconds_Text.text = seconds.ToString();
     }
     public void SetRank(int rank)
     {
         this.rank = rank;
-        rank_Text.text = rank.ToString();
+        switch(rank)
+        {
+            case 1:
+                _Rank_Text.color = Color.yellow;
+                _Rank_Text.text = $"{rank}st";
+                break;
+            case 2:
+                _Rank_Text.color = Color.gray;
+                _Rank_Text.text = $"{rank}nd";
+                break;
+            case 3:
+                _Rank_Text.color = new Color(0.8f, 0.5f, 0.2f);
+                _Rank_Text.text = $"{rank}rd";
+                break;
+            default:
+                _Rank_Text.color = Color.white;
+                _Rank_Text.text = $"{rank}th";
+                break;
+        }
     }
 }

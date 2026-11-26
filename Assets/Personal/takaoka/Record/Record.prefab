@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -265, y: 0}
+  m_AnchoredPosition: {x: -270, y: 0}
   m_SizeDelta: {x: 200, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4176577805030103290
@@ -131,9 +131,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b06ecdb2b61c79489c8b39549552a76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Record_Object
-  rank_Text: {fileID: 0}
-  seconds_Text: {fileID: 0}
-  player_Name_Text: {fileID: 0}
+  _Rank_Text: {fileID: 0}
+  _Seconds_Text: {fileID: 0}
+  _Player_Name_Text: {fileID: 0}
 --- !u!1 &4602598075390096696
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,9 +7,13 @@ public class Player : MonoBehaviour
     [SerializeField] private float radius = 0.5f;
     [SerializeField] private float turnSpeed = 10f;   // 向きを変える速さ（大きいほど速く向く）
     [SerializeField] private float yawOffset = 90f;   // 向きのY軸のずれ（プラス90度）
+    [SerializeField] private Animator animator;       // キャラのモデルについてるAnimator（Inspectorで設定）
 
     private PlayerInput playerInput;
     private string lastKey = "";
+
+    private bool isStopping = false;   
+    private float stopTime = 0f;       
 
     void Start()
     {
@@ -30,25 +34,52 @@ public class Player : MonoBehaviour
             transform.position = next;
         }
 
-        // 移動しているときは、移動する方向を向く（止まっているときは向きを変えない）
-        if (delta.sqrMagnitude > 0.0001f)
+        // 移動しているときは、移動する方向を向く
+        bool isMoving = delta.sqrMagnitude > 0.0001f;
+        if (isMoving)
         {
             Quaternion moveRotation = Quaternion.LookRotation(delta);
             Quaternion targetRotation = moveRotation * Quaternion.Euler(0f, yawOffset, 0f);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
         }
 
+        // 移動中のモーション再生
+        if (animator != null)
+        {
+            float now = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+
+            if (isMoving)
+            {
+                isStopping = false;
+                animator.SetFloat("MoveSpeed", 1f);
+            }
+            else
+            {
+                // 止まり始めた瞬間に、今の周期の終わりを止める位置として覚えておく
+                if (isStopping == false)
+                {
+                    isStopping = true;
+                    stopTime = Mathf.Ceil(now);
+                }
+
+                if (now >= stopTime)
+                {
+                    animator.SetFloat("MoveSpeed", 0f);
+                }
+            }
+        }
+
         string key = GetKeyName(move);
 
         // 毎フレームログが出ないよう、キーが変わったときだけ出す
-        if (key != lastKey)
-        {
-            if (key != "")
-            {
-                Debug.Log(key + " が入力された");
-            }
-            lastKey = key;
-        }
+        //if (key != lastKey)
+        //{
+          //  if (key != "")
+            //{
+              //  Debug.Log(key + " が入力された");
+            //}
+            //lastKey = key;
+        //}
     }
 
     private bool IsWall(Vector3 position)

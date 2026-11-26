@@ -1,21 +1,22 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Record_Object : MonoBehaviour
 {
     [Header("Record Object")]
-    [SerializeField] private Text _Rank_Text;
-    [SerializeField] private Text _Seconds_Text;
-    [SerializeField] private Text _Player_Name_Text;
+    [SerializeField] private TextMeshProUGUI _Rank_Text;
+    [SerializeField] private TextMeshProUGUI _Seconds_Text;
+    [SerializeField] private TextMeshProUGUI _Player_Name_Text;
     public int Rank { get; private set; }
     public float Seconds { get; private set; }
     public string Player_Name { get; private set; }
 
     private void Awake()
     {
-        _Rank_Text = this.gameObject.transform.Find("Rank").GetComponent<Text>();
-        _Player_Name_Text = this.gameObject.transform.Find("Name").GetComponent<Text>();
-        _Seconds_Text = this.gameObject.transform.Find("Time").GetComponent<Text>();
+        _Rank_Text = this.gameObject.transform.Find("Rank").GetComponent<TextMeshProUGUI>();
+        _Player_Name_Text = this.gameObject.transform.Find("Name").GetComponent<TextMeshProUGUI>();
+        _Seconds_Text = this.gameObject.transform.Find("Time").GetComponent<TextMeshProUGUI>();
 
         Seconds = float.Parse(_Seconds_Text.text.Replace("s", ""));
         Player_Name = _Player_Name_Text.text;

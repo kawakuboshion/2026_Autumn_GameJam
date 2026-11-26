@@ -1,14 +1,23 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class Result_Input : MonoBehaviour
 {
     [Header("Remaining Time")]
-    [SerializeField] private Text _RemainingTime_Text;
+    [SerializeField] private TextMeshProUGUI _Score_Time_Text;
     [SerializeField] private InputField _NameInput;
-    [SerializeField] private Text _NewRecord_Text;
+    [SerializeField] private Image _NewRecord_Image;
+    [Header("New Record Animation")]
+    [SerializeField] private float _NewRecord_Animation_Max = 0.3f;
+    [SerializeField] private float _NewRecord_Animation_Min = 0.2f;
+    [SerializeField] private float _NewRecord_Animation_Duration = 0.5f;
+    [SerializeField] private float _CycleDuration = 2.0f;
+    [SerializeField, Range(0f, 1f)] private float _Saturation = 0.8f; 
+    [SerializeField, Range(0f, 1f)] private float _Value = 1.0f;
     [SerializeField] private Scrollbar _Scrollbar;
     [Header("BackButton")]
     [SerializeField] private Button _BackButton;
@@ -18,24 +27,26 @@ public class Result_Input : MonoBehaviour
     [SerializeField] private float test = 10f;
 
     private TimeManager _TimeManager;
+    private Tween _NewRecord_Animation;
+    private Tween _Rainbow_Time;
     private void Awake()
     {
         _TimeManager = FindFirstObjectByType<TimeManager>();
 
-        UpdateRremainingTime();
+        UpdateRemainingTime();
     }
     private void Update()
     {
         var keyboard = Keyboard.current;
-        //if (!_NameInput.IsActive())
-        //{
-        //    if (keyboard.f1Key.wasPressedThisFrame)
-        //    {
-        //        _NameInput.gameObject.SetActive(true);
-        //        _NameInput.text = "";
-        //        UpdateRremainingTime();
-        //    }
-        //}
+        if (!_NameInput.IsActive())
+        {
+            if (keyboard.f1Key.wasPressedThisFrame)
+            {
+                _NameInput.gameObject.SetActive(true);
+                _NameInput.text = "";
+                UpdateRemainingTime();
+            }
+        }
         if (!_NameInput.IsActive() && EventSystem.current.currentSelectedGameObject != _Scrollbar.gameObject)
         {
             EventSystem.current.SetSelectedGameObject(_Scrollbar.gameObject);
@@ -52,34 +63,66 @@ public class Result_Input : MonoBehaviour
     private void SetRemainingTime(float seconds)
     {
         _remainingTime = seconds;
-        _RemainingTime_Text.text = $"{seconds:F2}";
+        _Score_Time_Text.text = $"{seconds:F2}";
     }
     //残り時間更新
-    private void UpdateRremainingTime()
+    private void UpdateRemainingTime()
     {
         if (_TimeManager == null)
         {
             Debug.LogWarning("TimeManagerが見つかりませんでした。");
             if (_Ranking_Control.Record_Time < test)
             {
-                _NewRecord_Text.gameObject.SetActive(true);
+                Display_NewRecord();
             }
             else
             {
-                _NewRecord_Text.gameObject.SetActive(false);
+                Hide_NewRecord();
             }
             SetRemainingTime(test);
             return;
         }
         if (_Ranking_Control.Record_Time < _TimeManager.RemainingTime)
         {
-            _NewRecord_Text.gameObject.SetActive(true);
+            Display_NewRecord();
         }
         else
         {
-            _NewRecord_Text.gameObject.SetActive(false);
+            Hide_NewRecord();
         }
+       
         SetRemainingTime(_TimeManager.RemainingTime);
+    }
+    private void Display_NewRecord()
+    {
+        _NewRecord_Image.gameObject.SetActive(true);
+        _NewRecord_Animation = DOTween.Sequence()
+            .Append(_NewRecord_Image.transform.DOScale(Vector3.one * _NewRecord_Animation_Min, _NewRecord_Animation_Duration))
+            .Append(_NewRecord_Image.transform.DOScale(Vector3.one * _NewRecord_Animation_Max, _NewRecord_Animation_Duration))
+            .SetLoops(-1, LoopType.Yoyo);
+        float hue = 0f;
+        _Rainbow_Time = DOTween.To(
+            () => hue,
+            x =>
+            {
+                hue = x;
+                Color c = Color.HSVToRGB(hue, _Saturation, _Value);
+                c.a = _Score_Time_Text.color.a;
+                _Score_Time_Text.color = c;
+            },
+            1f,
+            _CycleDuration
+        )
+        .SetEase(Ease.Linear)
+        .SetLoops(-1, LoopType.Restart);
+    }
+    private void Hide_NewRecord()
+    {
+        _NewRecord_Animation?.Kill();
+        _Rainbow_Time?.Kill();
+        _NewRecord_Image.gameObject.SetActive(false);
+        _NewRecord_Image.transform.localScale = Vector3.one * _NewRecord_Animation_Max;
+        _Score_Time_Text.color = Color.green;
     }
     //InputFieldを使って名前取得
     public void InputPlayerName()

@@ -5,9 +5,10 @@ using UnityEngine.Events;
 public sealed class StageManager : MonoBehaviour
 {
     [SerializeField] private List<StagePrefab> _stagePrefabs = new List<StagePrefab>();
-    [SerializeField] private Transform _player;
+    [SerializeField] private Player _player;
     [SerializeField] private Transform _stageOrigin;
     [SerializeField] private UnityEvent _onAllStagesCleared = new UnityEvent();
+    [SerializeField] private StartCountdown _startCountDown;
     [SerializeField] private TimeManager _timeManager;
 
     private StagePrefab _currentStage;
@@ -34,7 +35,7 @@ public sealed class StageManager : MonoBehaviour
         }
 
         LoadCurrentStage();
-        _timeManager.StartMeasurement();
+        _startCountDown.Play();
     }
 
     private void Update()
@@ -83,7 +84,7 @@ public sealed class StageManager : MonoBehaviour
         _currentStage = Instantiate(_stagePrefabs[_stageIndex], origin.position, origin.rotation);
 
         PlacePlayer(_currentStage.SpawnPoint);
-        _currentStage.Goal.Initialize(_player);
+        _currentStage.Goal.Initialize(_player.transform);
         _currentStage.Goal.Reached += RequestAdvance;
     }
 
@@ -122,7 +123,7 @@ public sealed class StageManager : MonoBehaviour
             body.rotation = spawnPoint.rotation;
         }
 
-        _player.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+        _player.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
 
         if (restoreController)
         {

@@ -577,7 +577,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00008738009, y: 0.000100778736}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &723290915
@@ -979,6 +979,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rnaking_Controle
   _Parent: {fileID: 723290913}
   _Record_Object_Prefab: {fileID: 2245381529358083033, guid: 49b0bc64f76f7ac459c633cd8a876ae7, type: 3}
+  _ScrollRect: {fileID: 497326}
+  _ScrollSpeed: 0.1
   max_Rank: 10
 --- !u!4 &948679064
 Transform:
@@ -1010,6 +1012,7 @@ MonoBehaviour:
   _RemainingTime_Text: {fileID: 1465345399}
   _NameInput: {fileID: 742811326}
   _NewRecord_Text: {fileID: 816001869}
+  _Scrollbar: {fileID: 1521141090}
   _BackButton: {fileID: 1831347924}
   _Ranking_Control: {fileID: 948679063}
   test: 10

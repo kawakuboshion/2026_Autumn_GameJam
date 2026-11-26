@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Result_Input : MonoBehaviour
@@ -22,24 +23,26 @@ public class Result_Input : MonoBehaviour
         _TimeManager = FindFirstObjectByType<TimeManager>();
 
         UpdateRremainingTime();
-        _NameInput.ActivateInputField();
     }
     private void Update()
     {
-        //var keyboard = Keyboard.current;
+        var keyboard = Keyboard.current;
         //if (!_NameInput.IsActive())
         //{
         //    if (keyboard.f1Key.wasPressedThisFrame)
         //    {
         //        _NameInput.gameObject.SetActive(true);
-        //        _NameInput.ActivateInputField();
         //        _NameInput.text = "";
         //        UpdateRremainingTime();
         //    }
         //}
-        if(!_NameInput.IsActive())
+        if (!_NameInput.IsActive() && EventSystem.current.currentSelectedGameObject != _Scrollbar.gameObject)
         {
             EventSystem.current.SetSelectedGameObject(_Scrollbar.gameObject);
+        }
+        if(_NameInput.IsActive() && !_NameInput.isFocused)
+        {
+            _NameInput.ActivateInputField();
         }
     }
     private float _remainingTime;

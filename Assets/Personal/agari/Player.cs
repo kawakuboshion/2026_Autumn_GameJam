@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
-    [SerializeField] private float bounceDistance = 0.3f;
+    [SerializeField] private float radius = 0.5f;
 
     private PlayerInput playerInput;
     private string lastKey = "";
@@ -20,11 +20,17 @@ public class Player : MonoBehaviour
 
         // A で X 増加、D で X 減少、W で Z 減少、S で Z 増加になるよう符号を反転
         Vector3 delta = new Vector3(-move.x, 0f, -move.y);
-        transform.position += delta * speed * Time.deltaTime;
+        Vector3 next = transform.position + delta * speed * Time.deltaTime;
+
+        // 動いた先が壁じゃなければ動く
+        if (!IsWall(next))
+        {
+            transform.position = next;
+        }
 
         string key = GetKeyName(move);
 
-        // デバッグ用ログ
+        // 毎フレームログが出ないよう、キーが変わったときだけ出す
         if (key != lastKey)
         {
             if (key != "")
@@ -35,16 +41,17 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private bool IsWall(Vector3 position)
     {
-        if (!collision.gameObject.CompareTag("Wall")) return;
-
-        // 壁からプレイヤーへ向かう法線を取り、床に沈まないよう Y は使わない
-        Vector3 normal = collision.contacts[0].normal;
-        normal.y = 0f;
-        transform.position += normal.normalized * bounceDistance;
-
-        Debug.Log("Wall に衝突して跳ね戻した");
+        Collider[] hits = Physics.OverlapSphere(position, radius);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i].tag == "Wall")
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private string GetKeyName(Vector2 move)

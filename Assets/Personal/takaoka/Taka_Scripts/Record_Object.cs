@@ -3,9 +3,9 @@ using UnityEngine.UI;
 
 public class Record_Object : MonoBehaviour
 {
-    private int rank;
-    private int seconds;
-    private string player_Name;
+    public int rank { get; private set; }
+    public float seconds { get; private set; }
+    public string player_Name { get; private set; }
     [SerializeField] private Text _Rank_Text;
     [SerializeField] private Text _Seconds_Text;
     [SerializeField] private Text _Player_Name_Text;
@@ -15,16 +15,18 @@ public class Record_Object : MonoBehaviour
         _Rank_Text = this.gameObject.transform.Find("Rank").GetComponent<Text>();
         _Player_Name_Text = this.gameObject.transform.Find("Name").GetComponent<Text>();
         _Seconds_Text = this.gameObject.transform.Find("Time").GetComponent<Text>();
+       
+        SetRecord(0, "ナナシノさん", 0f);
     }
-    public void SetRecord(int rank, string player_Name, int seconds)
+    public void SetRecord(int rank, string player_Name, float seconds)
     {
         this.rank = rank;
         this.player_Name = player_Name;
         this.seconds = seconds;
         
-        _Rank_Text.text = rank.ToString();
+        SetRank(rank);
         _Player_Name_Text.text = player_Name;
-        _Seconds_Text.text = seconds.ToString();
+        _Seconds_Text.text = $"{seconds.ToString("F2")}s";
     }
     public void SetRank(int rank)
     {

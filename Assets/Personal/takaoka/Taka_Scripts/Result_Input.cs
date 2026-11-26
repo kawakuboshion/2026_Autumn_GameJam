@@ -1,5 +1,5 @@
-using NUnit.Framework.Internal;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Result_Input : MonoBehaviour
@@ -17,18 +17,23 @@ public class Result_Input : MonoBehaviour
     private void Awake()
     {
         _TimeManager = FindFirstObjectByType<TimeManager>();
-        if (_TimeManager == null)
-        {
-            Debug.LogWarning("TimeManagerが見つかりませんでした。");
-            return;
-        }
-        if (_Ranking_Control.Record_Time < _TimeManager.RemainingTime)
-        {
-            _NewRecord_Text.gameObject.SetActive(true);
-        }
-        SetRemainingTime(_TimeManager.RemainingTime);
-    }
 
+        UpdateRremainingTime();
+
+    }
+    //private void Update()
+    //{
+    //    var keyboard = Keyboard.current;
+    //    if (!_NameInput.IsActive())
+    //    {
+    //        if(keyboard.f1Key.wasPressedThisFrame)
+    //        {
+    //            _NameInput.gameObject.SetActive(true);
+    //            _NameInput.ActivateInputField();
+    //            UpdateRremainingTime();
+    //        }
+    //    }
+    //}
     private float _remainingTime;
     private string _playerName;
 
@@ -37,6 +42,33 @@ public class Result_Input : MonoBehaviour
     {
         _remainingTime = seconds;
         _RemainingTime_Text.text = $"{seconds:F2}";
+    }
+    //残り時間更新
+    private void UpdateRremainingTime()
+    {
+        if (_TimeManager == null)
+        {
+            Debug.LogWarning("TimeManagerが見つかりませんでした。");
+            if (_Ranking_Control.Record_Time < test)
+            {
+                _NewRecord_Text.gameObject.SetActive(true);
+            }
+            else
+            {
+                _NewRecord_Text.gameObject.SetActive(false);
+            }
+            SetRemainingTime(test);
+            return;
+        }
+        if (_Ranking_Control.Record_Time < _TimeManager.RemainingTime)
+        {
+            _NewRecord_Text.gameObject.SetActive(true);
+        }
+        else
+        {
+            _NewRecord_Text.gameObject.SetActive(false);
+        }
+        SetRemainingTime(_TimeManager.RemainingTime);
     }
     //InputFieldを使って名前取得
     public void InputPlayerName()

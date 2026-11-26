@@ -9,16 +9,22 @@ public class Ranking_Control : MonoBehaviour
     [Header("Object Pool Settings")]
     [SerializeField] private GameObject _Record_Object_Prefab;
     [SerializeField] private int max_Rank = 10;
+    //Recordオブジェクトのリスト
     private readonly List<GameObject> record_Objects = new List<GameObject>();
     public float Record_Time { get; private set; }
 
     private void Start()
     {
+       SetRecord();
+    }
+    private void SetRecord()
+    {
         for (int i = 0; i < max_Rank; i++)
         {
             GameObject record_Object = Instantiate(_Record_Object_Prefab, _Parent.transform);
             record_Objects.Add(record_Object);
-            record_Object.GetComponent<Record_Object>().SetRank(i + 1);
+            Record_Object record = record_Object.GetComponent<Record_Object>();
+            record.SetRecord(i + 1, record.Player_Name, record.Seconds);
         }
     }
     //ランキング更新
@@ -38,8 +44,13 @@ public class Ranking_Control : MonoBehaviour
                 }
                 //Debug.Log("B");
                 record.SetRecord(index + 1, player_Name, time);
+                if(Record_Time < time)
+                {
+                    Record_Time = time;
+                }
                 break;
             }
         }
     }
+   
 }

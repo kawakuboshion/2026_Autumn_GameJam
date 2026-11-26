@@ -44,8 +44,17 @@ public class TimeView : MonoBehaviour
 
     private void Update()
     {
-        // 残り時間を小数第1位まで表示する
-        remainingTimeText.text = timeManager.RemainingTime.ToString("F1");
+        remainingTimeText.text = FormatTime(timeManager.RemainingTime);
+    }
+
+    /// <summary>
+    /// 時間を 秒2桁:小数1桁 の形にします。(例: 5.3秒 → 05:3)
+    /// </summary>
+    /// <param name="seconds">表示する時間(秒)</param>
+    private static string FormatTime(float seconds)
+    {
+        int tenths = Mathf.FloorToInt(seconds * 10f);
+        return $"{tenths / 10:00}:{tenths % 10}";
     }
 
     /// <summary>

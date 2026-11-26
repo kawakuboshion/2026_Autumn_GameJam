@@ -9,17 +9,18 @@ public class ButtonOperatedGate : MonoBehaviour
     void Start()
     {
         collider = GetComponent<Collider>();
+        collider.enabled = true;
     }
 
-    public void ChangeDoorState(bool isOpen)
+    public void ChangeDoorState(GateType type)
     {
-        if (isOpen)
+        if (type == this.type)
         {
-            collider.isTrigger = true;
+            collider.enabled = false;
         }
         else
         {
-            collider.isTrigger = false;
+            collider.enabled = true;
         }
     }
 }

@@ -4,14 +4,13 @@ using UnityEngine;
 public class GateButton : MonoBehaviour
 {
     [SerializeField] public GateType type;
-    public event Action<bool> OnPressed = null;
-    public bool canPress = true;
+    public event Action<GateType> OnPressed = null;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player") && canPress)
+        if (other.gameObject.CompareTag("Player"))
         {
-            OnPressed?.Invoke(true);
+            OnPressed?.Invoke(type);
         }
     }
 }

@@ -8,6 +8,11 @@ public class GateManager : MonoBehaviour
     private List<ButtonOperatedGate> gates;
     private List<GateButton> gateButtons;
 
+    private void Start()
+    {
+        Initialize();
+    }
+
     public void Initialize()
     {
         gates = FindObjectsByType<ButtonOperatedGate>().ToList();
@@ -15,19 +20,9 @@ public class GateManager : MonoBehaviour
 
         for(int i = 0; i < gateButtons.Count; i++)
         {
-            List<ButtonOperatedGate> sameTypes = gates.Where(x => x.type == gateButtons[i].type).ToList();
-            for(int j = 0; j < sameTypes.Count; j++)
+            for(int j = 0; j < gates.Count; j++)
             {
-                gateButtons[i].OnPressed += sameTypes[j].ChangeDoorState;
-            }
-
-            List<GateButton> buttons = gateButtons.Where(x => x.type == gateButtons[i].type).ToList();
-            for(int j = 0; j < buttons.Count; j++)
-            {
-                if (gateButtons[i] != buttons[j])
-                {
-                    gateButtons[i].OnPressed += ( _ => buttons[j].canPress = false);
-                }
+                gateButtons[i].OnPressed += gates[j].ChangeDoorState;
             }
         }
     }

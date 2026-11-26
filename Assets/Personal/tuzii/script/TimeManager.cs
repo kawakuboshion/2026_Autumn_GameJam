@@ -15,28 +15,22 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ステージをクリアしたときに足す時間(秒)
+    /// ステージをクリアしたときに足す時間
     /// </summary>
     private const float StageClearBonusTime = 10f;
 
     /// <summary>
-    /// 初期の制限時間(秒)
+    /// 初期の制限時間
     /// </summary>
     [SerializeField, Min(1f)] private float initialTimeLimit = 10f;
 
     private State state = State.Stopped;
 
     private readonly List<float> lapTimes = new List<float>();
-
-    // 前回クリアした時点の経過時間
     private float lastLapElapsedTime;
 
-    /// <summary>
-    /// 時間切れになったときに通知します
-    /// </summary>
+    //アクションでタイムが0になった時の処理おいておきます。
     public event Action TimeUp;
-
-    //タイムはゲットできるようにしたい、セットはこの中で
 
     /// <summary>
     /// 経過時間
@@ -54,16 +48,13 @@ public class TimeManager : MonoBehaviour
     public float RemainingTime => Mathf.Max(0f, TimeLimit - ElapsedTime);
 
     /// <summary>
-    /// ステージごとのクリア時間(秒)。先頭がステージ1です
+    /// ステージごとのクリア時間
     /// </summary>
     public IReadOnlyList<float> LapTimes => lapTimes.AsReadOnly();
 
     private void Update()
     {
-        if (state != State.Running)
-        {
-            return;
-        }
+        if (state != State.Running) return;
 
         ElapsedTime += Time.deltaTime;
 
@@ -74,7 +65,7 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// タイム計測を開始します。計測中に呼んだ場合は最初からやり直します
+    /// タイム計測を開始する (計測中に呼んだ場合は最初からやり直し)
     /// </summary>
     public void StartMeasurement()
     {
@@ -86,7 +77,7 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 計測を一時停止します
+    /// 計測を一時停止する
     /// </summary>
     public void Pause()
     {
@@ -97,7 +88,7 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 一時停止した計測を再開します
+    /// 一時停止した計測を再開する
     /// </summary>
     public void Resume()
     {
@@ -108,14 +99,11 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ステージがクリアされたときの処理です。停止中は何もしません
+    /// ステージがクリアされたときの処理 停止中は何もしません
     /// </summary>
     public void OnStageCleared()
     {
-        if (state == State.Stopped)
-        {
-            return;
-        }
+        if (state == State.Stopped) return;
 
         CreateLap();
         AddTime(StageClearBonusTime);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TimeManager : MonoBehaviour
@@ -14,11 +15,21 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
+    /// ステージをクリアしたときに足す時間(秒)
+    /// </summary>
+    private const float StageClearBonusTime = 10f;
+
+    /// <summary>
     /// 初期の制限時間(秒)
     /// </summary>
     [SerializeField, Min(1f)] private float initialTimeLimit = 10f;
 
     private State state = State.Stopped;
+
+    private readonly List<float> lapTimes = new List<float>();
+
+    // 前回クリアした時点の経過時間
+    private float lastLapElapsedTime;
 
     /// <summary>
     /// 時間切れになったときに通知します
@@ -42,6 +53,11 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public float RemainingTime => Mathf.Max(0f, TimeLimit - ElapsedTime);
 
+    /// <summary>
+    /// ステージごとのクリア時間(秒)。先頭がステージ1です
+    /// </summary>
+    public IReadOnlyList<float> LapTimes => lapTimes.AsReadOnly();
+
     private void Update()
     {
         if (state != State.Running)
@@ -64,6 +80,8 @@ public class TimeManager : MonoBehaviour
     {
         ElapsedTime = 0f;
         TimeLimit = initialTimeLimit;
+        lapTimes.Clear();
+        lastLapElapsedTime = 0f;
         state = State.Running;
     }
 
@@ -90,11 +108,17 @@ public class TimeManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ラップタイムとして登録します(ステージごとのタイム計測)
+    /// ステージがクリアされたときの処理です。停止中は何もしません
     /// </summary>
-    void CreateLap()
+    public void OnStageCleared()
     {
+        if (state == State.Stopped)
+        {
+            return;
+        }
 
+        CreateLap();
+        AddTime(StageClearBonusTime);
     }
 
     /// <summary>
@@ -105,7 +129,23 @@ public class TimeManager : MonoBehaviour
         state = State.Stopped;
     }
 
-    //タイムを足す
+    /// <summary>
+    /// ラップタイムとして登録します(ステージごとのタイム計測)
+    /// </summary>
+    private void CreateLap()
+    {
+        lapTimes.Add(ElapsedTime - lastLapElapsedTime);
+        lastLapElapsedTime = ElapsedTime;
+    }
+
+    /// <summary>
+    /// 制限時間を足します
+    /// </summary>
+    /// <param name="seconds">足す時間(秒)</param>
+    private void AddTime(float seconds)
+    {
+        TimeLimit += seconds;
+    }
 
     /// <summary>
     /// 時間切れの処理をします

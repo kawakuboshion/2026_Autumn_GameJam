@@ -256,6 +256,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4621967}
   m_CullTransparentMesh: 1
+--- !u!1 &27344433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 27344435}
+  - component: {fileID: 27344434}
+  m_Layer: 0
+  m_Name: SceneChanger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &27344434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27344433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbac2d5b450fc4b42a9f191bcf18046b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
+--- !u!4 &27344435
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27344433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 450.378, y: 228.99268, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &92704241
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,6 +312,7 @@ GameObject:
   - component: {fileID: 92704245}
   - component: {fileID: 92704244}
   - component: {fileID: 92704243}
+  - component: {fileID: 92704246}
   m_Layer: 5
   m_Name: Button (4)
   m_TagString: Untagged
@@ -377,6 +422,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 92704241}
   m_CullTransparentMesh: 1
+--- !u!114 &92704246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92704241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd18c1a473b2e4d458f4afc1cd856ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSE
+  seSource: {fileID: 396483204}
+  hoverClip: {fileID: 8300000, guid: 491f3a3d4dd18db4495365c6c567d488, type: 3}
+  pushClip: {fileID: 8300000, guid: cb62faef5ba26864790b8dc4cca0baae, type: 3}
 --- !u!1 &128087262
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,6 +448,7 @@ GameObject:
   - component: {fileID: 128087265}
   - component: {fileID: 128087264}
   - component: {fileID: 128087263}
+  - component: {fileID: 128087266}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -469,6 +530,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &128087266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128087262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &174034537
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,6 +586,7 @@ GameObject:
   - component: {fileID: 174034541}
   - component: {fileID: 174034540}
   - component: {fileID: 174034539}
+  - component: {fileID: 174034542}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -551,7 +657,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 174034540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 396483201}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &174034540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,6 +708,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 174034537}
   m_CullTransparentMesh: 1
+--- !u!114 &174034542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174034537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd18c1a473b2e4d458f4afc1cd856ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSE
+  seSource: {fileID: 396483204}
+  hoverClip: {fileID: 8300000, guid: 491f3a3d4dd18db4495365c6c567d488, type: 3}
+  pushClip: {fileID: 8300000, guid: cb62faef5ba26864790b8dc4cca0baae, type: 3}
 --- !u!1 &176186167
 GameObject:
   m_ObjectHideFlags: 0
@@ -738,6 +871,7 @@ GameObject:
   - component: {fileID: 396483203}
   - component: {fileID: 396483202}
   - component: {fileID: 396483204}
+  - component: {fileID: 396483205}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -872,6 +1006,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &396483205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396483201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34d2cabf9f8f324e8572d2c764676f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeControl
+  audioMixer: {fileID: 24100000, guid: 5287602c7857ae142aa087275bb3c091, type: 2}
+  paramName: MyExposedParam
 --- !u!1 &517730298
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,7 +1579,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2039077127}
+      - m_Target: {fileID: 27344434}
         m_TargetAssemblyTypeName: SceneChanger, Assembly-CSharp
         m_MethodName: GoToGame
         m_Mode: 1
@@ -1958,6 +2106,7 @@ GameObject:
   - component: {fileID: 1523685162}
   - component: {fileID: 1523685161}
   - component: {fileID: 1523685160}
+  - component: {fileID: 1523685163}
   m_Layer: 5
   m_Name: Button (3)
   m_TagString: Untagged
@@ -2067,6 +2216,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1523685158}
   m_CullTransparentMesh: 1
+--- !u!114 &1523685163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523685158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd18c1a473b2e4d458f4afc1cd856ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSE
+  seSource: {fileID: 396483204}
+  hoverClip: {fileID: 8300000, guid: 491f3a3d4dd18db4495365c6c567d488, type: 3}
+  pushClip: {fileID: 8300000, guid: cb62faef5ba26864790b8dc4cca0baae, type: 3}
 --- !u!1 &1638449258
 GameObject:
   m_ObjectHideFlags: 0
@@ -2154,6 +2318,7 @@ GameObject:
   - component: {fileID: 1645819920}
   - component: {fileID: 1645819919}
   - component: {fileID: 1645819918}
+  - component: {fileID: 1645819921}
   m_Layer: 5
   m_Name: Button (2)
   m_TagString: Untagged
@@ -2263,6 +2428,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1645819916}
   m_CullTransparentMesh: 1
+--- !u!114 &1645819921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645819916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd18c1a473b2e4d458f4afc1cd856ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSE
+  seSource: {fileID: 396483204}
+  hoverClip: {fileID: 8300000, guid: 491f3a3d4dd18db4495365c6c567d488, type: 3}
+  pushClip: {fileID: 8300000, guid: cb62faef5ba26864790b8dc4cca0baae, type: 3}
 --- !u!1 &1685425140
 GameObject:
   m_ObjectHideFlags: 0
@@ -2475,50 +2655,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038164759}
   m_CullTransparentMesh: 1
---- !u!1 &2039077126
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2039077128}
-  - component: {fileID: 2039077127}
-  m_Layer: 0
-  m_Name: SceneChanger
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2039077127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039077126}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de443299aca7096439a3fa11c455a676, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
---- !u!4 &2039077128
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039077126}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1269.4537, y: 350.80698, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2084958030
 GameObject:
   m_ObjectHideFlags: 0
@@ -2531,6 +2667,7 @@ GameObject:
   - component: {fileID: 2084958034}
   - component: {fileID: 2084958033}
   - component: {fileID: 2084958032}
+  - component: {fileID: 2084958035}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -2640,6 +2777,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2084958030}
   m_CullTransparentMesh: 1
+--- !u!114 &2084958035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2084958030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd18c1a473b2e4d458f4afc1cd856ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSE
+  seSource: {fileID: 396483204}
+  hoverClip: {fileID: 8300000, guid: 491f3a3d4dd18db4495365c6c567d488, type: 3}
+  pushClip: {fileID: 8300000, guid: cb62faef5ba26864790b8dc4cca0baae, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2649,4 +2801,4 @@ SceneRoots:
   - {fileID: 1185797760}
   - {fileID: 1413843100}
   - {fileID: 396483203}
-  - {fileID: 2039077128}
+  - {fileID: 27344435}

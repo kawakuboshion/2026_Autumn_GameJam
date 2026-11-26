@@ -5812,6 +5812,14 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!222 &997428051
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997428047}
+  m_CullTransparentMesh: 1
 --- !u!114 &997428052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5824,14 +5832,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ce0eb680fa4f8395eb2ff0b4572df7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResultBGMButton
---- !u!222 &997428051
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 997428047}
-  m_CullTransparentMesh: 1
 --- !u!1 &1010434299
 GameObject:
   m_ObjectHideFlags: 0

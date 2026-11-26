@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float speed = 5f;
     [SerializeField] private float radius = 0.5f;
     [SerializeField] private float turnSpeed = 10f;   // 向きを変える速さ（大きいほど速く向く）
+    [SerializeField] private float yawOffset = 90f;   // 向きのY軸のずれ（プラス90度）
 
     private PlayerInput playerInput;
     private string lastKey = "";
@@ -29,14 +30,25 @@ public class Player : MonoBehaviour
             transform.position = next;
         }
 
-        // 移動しているときは移動する方向を向く
+        // 移動しているときは、移動する方向を向く（止まっているときは向きを変えない）
         if (delta.sqrMagnitude > 0.0001f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(delta);
+            Quaternion moveRotation = Quaternion.LookRotation(delta);
+            Quaternion targetRotation = moveRotation * Quaternion.Euler(0f, yawOffset, 0f);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
         }
 
         string key = GetKeyName(move);
+
+        // 毎フレームログが出ないよう、キーが変わったときだけ出す
+        if (key != lastKey)
+        {
+            if (key != "")
+            {
+                Debug.Log(key + " が入力された");
+            }
+            lastKey = key;
+        }
     }
 
     private bool IsWall(Vector3 position)

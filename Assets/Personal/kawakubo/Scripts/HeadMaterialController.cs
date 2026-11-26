@@ -21,16 +21,6 @@ public class HeadMaterialController : MonoBehaviour
     {
         renderer = GetComponent<Renderer>();
         ChangeMaterial(type);
-        StartFlashing();
-    }
-
-    private void Update()
-    {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard.aKey.wasPressedThisFrame)
-        {
-            StopFlashing();
-        }
     }
 
     public void ChangeMaterial(MaterialType type)

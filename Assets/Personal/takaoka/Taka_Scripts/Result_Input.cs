@@ -25,17 +25,17 @@ public class Result_Input : MonoBehaviour
     }
     private void Update()
     {
-        var keyboard = Keyboard.current;
-        if (!_NameInput.IsActive())
-        {
-            if (keyboard.f1Key.wasPressedThisFrame)
-            {
-                _NameInput.gameObject.SetActive(true);
-                _NameInput.ActivateInputField();
-                _NameInput.text = "";
-                UpdateRremainingTime();
-            }
-        }
+        //var keyboard = Keyboard.current;
+        //if (!_NameInput.IsActive())
+        //{
+        //    if (keyboard.f1Key.wasPressedThisFrame)
+        //    {
+        //        _NameInput.gameObject.SetActive(true);
+        //        _NameInput.ActivateInputField();
+        //        _NameInput.text = "";
+        //        UpdateRremainingTime();
+        //    }
+        //}
     }
     private float _remainingTime;
     private string _playerName;

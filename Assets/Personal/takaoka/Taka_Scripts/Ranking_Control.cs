@@ -40,14 +40,7 @@ public class Ranking_Control : MonoBehaviour
                 {
                     Record_Object next_Record = record_Objects[i - 1].GetComponent<Record_Object>();
                     
-                    if(time == next_Record.Seconds)
-                    {
-                        record_Objects[i].GetComponent<Record_Object>().SetRecord(next_Record.Rank, next_Record.Player_Name, next_Record.Seconds);
-                    }
-                    else 
-                    {
-                        record_Objects[i].GetComponent<Record_Object>().SetRecord(next_Record.Rank + 1, next_Record.Player_Name, next_Record.Seconds);
-                    }    
+                    record_Objects[i].GetComponent<Record_Object>().SetRecord(next_Record.Rank + 1, next_Record.Player_Name, next_Record.Seconds);   
                 }
                 //Debug.Log("B");
                 record.SetRecord(index + 1, player_Name, time);

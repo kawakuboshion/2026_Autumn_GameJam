@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
     [SerializeField] private float radius = 0.5f;
+    [SerializeField] private float turnSpeed = 10f;   // 向きを変える速さ（大きいほど速く向く）
 
     private PlayerInput playerInput;
     private string lastKey = "";
@@ -19,7 +20,7 @@ public class Player : MonoBehaviour
         Vector2 move = playerInput.actions["Move"].ReadValue<Vector2>();
 
         // A で X 増加、D で X 減少、W で Z 減少、S で Z 増加になるよう符号を反転
-        Vector3 delta = new Vector3(-move.x, 0f, -move.y);
+        Vector3 delta = new Vector3(move.x, 0f, move.y);
         Vector3 next = transform.position + delta * speed * Time.deltaTime;
 
         // 動いた先が壁じゃなければ動く
@@ -28,17 +29,14 @@ public class Player : MonoBehaviour
             transform.position = next;
         }
 
-        string key = GetKeyName(move);
-
-        // 毎フレームログが出ないよう、キーが変わったときだけ出す
-        if (key != lastKey)
+        // 移動しているときは移動する方向を向く
+        if (delta.sqrMagnitude > 0.0001f)
         {
-            if (key != "")
-            {
-                Debug.Log(key + " が入力された");
-            }
-            lastKey = key;
+            Quaternion targetRotation = Quaternion.LookRotation(delta);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
         }
+
+        string key = GetKeyName(move);
     }
 
     private bool IsWall(Vector3 position)

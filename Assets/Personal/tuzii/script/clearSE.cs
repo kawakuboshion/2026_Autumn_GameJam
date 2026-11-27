@@ -6,7 +6,6 @@ using UnityEngine;
 public class clearSE : MonoBehaviour
 {
     [SerializeField] private StageManager stageManager;
-    [SerializeField] private AudioSource seSource;
 
     [Tooltip("鳴らす効果音")]
     [SerializeField] private AudioClip clearClip;
@@ -31,6 +30,6 @@ public class clearSE : MonoBehaviour
     /// </summary>
     public void Play()
     {
-        seSource.PlayOneShot(clearClip);
+        AudioManager.Instance.PlaySE(clearClip);
     }
 }

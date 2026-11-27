@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
 public class Ranking_Control : MonoBehaviour
 {
     [Header("ContentParent")]
@@ -15,7 +14,6 @@ public class Ranking_Control : MonoBehaviour
     //Recordオブジェクトのリスト
     private readonly List<GameObject> record_Objects = new List<GameObject>();
     public float Record_Time { get; private set; }
-
     private void Start()
     {
        SetRecord();

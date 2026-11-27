@@ -5,6 +5,7 @@ using UnityEngine;
 public sealed class StageGoal : MonoBehaviour
 {
     public event Action Reached;
+    [SerializeField] private GateManager _gateManager;
 
     private Transform _player;
     private bool _reached;
@@ -16,6 +17,7 @@ public sealed class StageGoal : MonoBehaviour
 
     public void Initialize(Transform player)
     {
+        _gateManager.Initialize();
         _player = player;
         _reached = false;
     }

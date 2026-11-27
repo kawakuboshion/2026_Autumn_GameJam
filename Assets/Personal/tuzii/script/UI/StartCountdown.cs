@@ -45,6 +45,9 @@ public class StartCountdown : MonoBehaviour
     [Tooltip("動きを止めるための参照")]
     [SerializeField] private Player _player;
 
+    [Tooltip("カウントダウンを始めるときに鳴らす効果音")]
+    [SerializeField] private AudioClip countdownClip;
+
     private Vector3 baseScale;
     private Sequence countdownAnimation;
 
@@ -75,6 +78,8 @@ public class StartCountdown : MonoBehaviour
 
         countdownAnimation?.Kill();
         countdownAnimation = CreateCountdownAnimation();
+
+        AudioManager.Instance.PlaySE(countdownClip);
     }
 
     /// <summary>

@@ -21,13 +21,15 @@ public class TimeView : MonoBehaviour
 
     [Tooltip("演出で上に動く距離")]
     [SerializeField] private float moveDistance = 35f;
-
+    private const float BlinkInterval = 0.37f;
     private Vector2 addedTimeStartPosition;
     private Sequence addedTimeAnimation;
+    private Color normalColor;
 
     private void Awake()
     {
         addedTimeStartPosition = addedTimeText.rectTransform.anchoredPosition;
+        normalColor = remainingTimeText.color;
     }
 
     private void OnEnable()
@@ -44,11 +46,23 @@ public class TimeView : MonoBehaviour
 
     private void Update()
     {
-        remainingTimeText.text = FormatTime(timeManager.RemainingTime);
+        float remainingTime = timeManager.RemainingTime;
+        remainingTimeText.text = FormatTime(remainingTime);
+
+        //10秒以下の場合赤で点滅させる
+        if (remainingTime > 0f && remainingTime <= 10)
+        {
+            bool isRed = (int)(Time.time / BlinkInterval) % 2 == 0;
+            remainingTimeText.color = isRed ? new Color32(230, 30, 30, 255) : normalColor;
+        }
+        else
+        {
+            remainingTimeText.color = normalColor;
+        }
     }
 
     /// <summary>
-    /// 時間を 秒2桁:小数1桁 の形にします。(例: 5.3秒 → 05:3)
+    /// 時間を秒2桁:小数1桁の形にします(5.3秒 → 05:3)
     /// </summary>
     /// <param name="seconds">表示する時間(秒)</param>
     private static string FormatTime(float seconds)

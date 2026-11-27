@@ -25,8 +25,8 @@ public class Result_Input : MonoBehaviour
     [Header("Time Manager")]
     [SerializeField] private TimeManager _TimeManager;
     [Header("SE")]
-    [SerializeField] private AudioSource _SE_Source;
-    [SerializeField] private AudioClip _SE_NameInput_SE;
+    [SerializeField] private AudioSource _AudioSource;
+    [SerializeField] private AudioClip _Input_SE;
     [Header("Debug")]
     [SerializeField] private float test = 10f;
 
@@ -113,11 +113,10 @@ public class Result_Input : MonoBehaviour
     //InputFieldを使って名前取得
     public void InputPlayerName()
     {
-        if(_SE_Source != null && _SE_NameInput_SE != null)
+        if(_AudioSource != null && _Input_SE != null)
         {
-            _SE_Source.PlayOneShot(_SE_NameInput_SE);
+            _AudioSource.PlayOneShot(_Input_SE);
         }
-        
         _playerName = _NameInput.text;
         if(string.IsNullOrEmpty(_playerName))
         {

@@ -30,12 +30,17 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: 89ece4bc1ca1b3044a52e9c48bda2fec
+    name: BGMVolume
   - guid: d47fe0f0fb0dd014aa110405a6eecfc2
     name: MyExposedParam
+  - guid: 72879f0a8363a71478a57fda4b6dc827
+    name: SEVolume
   m_AudioMixerGroupViews:
   - guids:
     - 173fa8965035d9642a79c06239507453
     - c6e2756415d5c3c4ca6de1aa5a05aac3
+    - a2de03fd01f239448901edbcc945c747
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -50,6 +55,7 @@ AudioMixerGroupController:
   m_GroupID: 173fa8965035d9642a79c06239507453
   m_Children:
   - {fileID: 7495221596897433285}
+  - {fileID: 4064226462955573176}
   m_Volume: d47fe0f0fb0dd014aa110405a6eecfc2
   m_Pitch: 3ce7a3b5fc3f1d4409968c9b8efe45ae
   m_Send: 00000000000000000000000000000000
@@ -86,6 +92,39 @@ AudioMixerSnapshotController:
     d47fe0f0fb0dd014aa110405a6eecfc2: 0
     3ce7a3b5fc3f1d4409968c9b8efe45ae: 1
   m_TransitionOverrides: {}
+--- !u!243 &4064226462955573176
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BGM
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: a2de03fd01f239448901edbcc945c747
+  m_Children: []
+  m_Volume: 89ece4bc1ca1b3044a52e9c48bda2fec
+  m_Pitch: 415fbe4c3845a5d41b034630e82a00f1
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 6872959486558133060}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &6872959486558133060
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 7ca19f83a9e9ec24fa80706a6c526a8d
+  m_EffectName: Attenuation
+  m_MixLevel: ed3847b7995e3cc44b1180d5089c694a
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &7495221596897433285
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

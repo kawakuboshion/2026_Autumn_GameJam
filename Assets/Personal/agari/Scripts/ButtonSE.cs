@@ -4,9 +4,8 @@ using UnityEngine.UI;
 
 public class ButtonSE : MonoBehaviour, IPointerEnterHandler
 {
-    [SerializeField] private AudioSource seSource;   
-    [SerializeField] private AudioClip hoverClip;    
-    [SerializeField] private AudioClip pushClip;     
+    [SerializeField] private AudioClip hoverClip;
+    [SerializeField] private AudioClip pushClip;
     private Button myButton;
 
     private void Start()
@@ -22,11 +21,21 @@ public class ButtonSE : MonoBehaviour, IPointerEnterHandler
         {
             return;
         }
-        seSource.PlayOneShot(hoverClip);
+        PlaySE(hoverClip);
     }
 
     private void PlayPushSE()
     {
-        seSource.PlayOneShot(pushClip);
+        PlaySE(pushClip);
+    }
+
+    // SEは AudioManager から鳴らす（シーンをまたいでも消えないため）
+    private void PlaySE(AudioClip clip)
+    {
+        if (AudioManager.Instance == null)
+        {
+            return;
+        }
+        AudioManager.Instance.PlaySE(clip);
     }
 }

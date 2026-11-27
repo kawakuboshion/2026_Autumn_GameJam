@@ -6,7 +6,7 @@ public class SceneChanger : MonoBehaviour
     // タイトルのスタートボタン、リザルトのリトライボタン用
     public void GoToGame()
     {
-        SceneManager.LoadScene("agari");
+        SceneManager.LoadScene("InGame");
     }
 
     // リザルトのタイトルへ戻るボタン用

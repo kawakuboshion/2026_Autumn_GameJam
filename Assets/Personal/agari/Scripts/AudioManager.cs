@@ -5,11 +5,11 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
 
+    [SerializeField] private AudioSource bgmSource;   // BGM用（Output は BGM グループ）
+    [SerializeField] private AudioSource seSource;    // SE用（Output は SE グループ）
     [SerializeField] private AudioClip titleBGM;
     [SerializeField] private AudioClip gameBGM;
     [SerializeField] private AudioClip resultBGM;
-
-    private AudioSource audioSource;
 
     void Awake()
     {
@@ -22,8 +22,12 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        audioSource = GetComponent<AudioSource>();
-        audioSource.loop = true;
+        if (bgmSource == null)
+        {
+            Debug.LogWarning("AudioManager: BGM用の AudioSource が設定されていない");
+            return;
+        }
+        bgmSource.loop = true;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
 
@@ -52,9 +56,34 @@ public class AudioManager : MonoBehaviour
 
     public void PlayBGM(AudioClip clip)
     {
+        if (bgmSource == null)
+        {
+            return;
+        }
+        if (clip == null)
+        {
+            Debug.LogWarning("AudioManager: 鳴らす BGM が設定されていない");
+            return;
+        }
+
         // 同じ曲が流れているときは最初からやり直さない
-        if (audioSource.clip == clip) return;
-        audioSource.clip = clip;
-        audioSource.Play();
+        if (bgmSource.clip == clip) return;
+        bgmSource.clip = clip;
+        bgmSource.Play();
+    }
+
+    // ボタンなどのSEを鳴らす
+    public void PlaySE(AudioClip clip)
+    {
+        if (seSource == null)
+        {
+            Debug.LogWarning("AudioManager: SE用の AudioSource が設定されていない");
+            return;
+        }
+        if (clip == null)
+        {
+            return;
+        }
+        seSource.PlayOneShot(clip);
     }
 }

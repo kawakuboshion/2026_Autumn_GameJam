@@ -52,6 +52,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlayBGM(AudioClip clip)
     {
+        if (clip == null) return; 
         // 同じ曲が流れているときは最初からやり直さない
         if (audioSource.clip == clip) return;
         audioSource.clip = clip;

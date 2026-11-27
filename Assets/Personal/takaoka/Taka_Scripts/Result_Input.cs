@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using DG.Tweening;
 
@@ -23,33 +22,21 @@ public class Result_Input : MonoBehaviour
     [SerializeField] private Button _BackButton;
     [Header("Ranking Control")]
     [SerializeField] private Ranking_Control _Ranking_Control;
+    [Header("Time Manager")]
+    [SerializeField] private TimeManager _TimeManager;
     [Header("Debug")]
     [SerializeField] private float test = 10f;
 
-    private TimeManager _TimeManager;
     private Tween _NewRecord_Animation;
     private Tween _Rainbow_Time;
-
     private float _remainingTime;
     private string _playerName;
-    private void Awake()
+    private void Start()
     {
-        _TimeManager = FindFirstObjectByType<TimeManager>();
-
         UpdateRemainingTime();
     }
     private void Update()
-    {
-        var keyboard = Keyboard.current;
-        if (!_NameInput.IsActive())
-        {
-            if (keyboard.spaceKey.wasPressedThisFrame)
-            {
-                _NameInput.gameObject.SetActive(true);
-                _NameInput.text = "";
-                UpdateRemainingTime();
-            }
-        }
+    { 
         if (!_NameInput.IsActive() && EventSystem.current.currentSelectedGameObject != _Scrollbar.gameObject)
         {
             EventSystem.current.SetSelectedGameObject(_Scrollbar.gameObject);
@@ -93,6 +80,7 @@ public class Result_Input : MonoBehaviour
        
         SetRemainingTime(_TimeManager.RemainingTime);
     }
+    //新記録の文字表示アニメーション
     private void Display_NewRecord()
     {
         _NewRecord_Image.gameObject.SetActive(true);
@@ -125,7 +113,14 @@ public class Result_Input : MonoBehaviour
         _playerName = _NameInput.text;
         if(string.IsNullOrEmpty(_playerName))
         {
-            _playerName = "ナナシノさん";
+            if(Random.Range(0,10) > 2)
+            {
+                _playerName = "ナナシノさん";
+            }
+            else
+            {
+                _playerName = "NANASHINO_SAN";
+            }
         }
         if(_playerName.Length > 10)
         {

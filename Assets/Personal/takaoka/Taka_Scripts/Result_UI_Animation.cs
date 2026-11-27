@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-using UnityEngine.InputSystem;
-
 public class Result_UI_Animation : MonoBehaviour
 {
     [Header("UI Animation Settings")]
@@ -18,14 +16,11 @@ public class Result_UI_Animation : MonoBehaviour
     [SerializeField] private Color _Back_Image_Color = new Color(145, 145, 145, 1f);
     [SerializeField] private float _Back_Animation_Duration = 1.0f;
     [Header("Result")]
+    [SerializeField] private GameObject _Result_Back;
     [SerializeField] private Image _Result_UI;
     [SerializeField] private GameObject _Result_Scripts;
     [SerializeField] private float _Result_Animation_Duration = 1.0f;
     private Tween _Congratulation_DO;
-    private void Awake()
-    {
-        Animation();
-    }
     private void Animation()
     {
         _Congratulation_Image.transform.localScale = Vector3.one * _C_Image_First_Size;
@@ -54,6 +49,7 @@ public class Result_UI_Animation : MonoBehaviour
     }
     public void RestartAnimation()
     {
+        _Result_Back.SetActive(true);
         _Congratulation_DO.Kill();
         Animation();
     }

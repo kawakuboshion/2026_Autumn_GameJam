@@ -52,9 +52,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b06ecdb2b61c79489c8b39549552a76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Record_Object
-  _Rank_Text: {fileID: 0}
-  _Seconds_Text: {fileID: 0}
-  _Player_Name_Text: {fileID: 0}
+  _Rank_Text: {fileID: 5032756647012269598}
+  _Seconds_Text: {fileID: 1924990201428873366}
+  _Player_Name_Text: {fileID: 4300723127682526986}
 --- !u!1 &4282774101760196410
 GameObject:
   m_ObjectHideFlags: 0

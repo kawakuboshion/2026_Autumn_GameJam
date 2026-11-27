@@ -29,6 +29,9 @@ public class Result_Input : MonoBehaviour
     private TimeManager _TimeManager;
     private Tween _NewRecord_Animation;
     private Tween _Rainbow_Time;
+
+    private float _remainingTime;
+    private string _playerName;
     private void Awake()
     {
         _TimeManager = FindFirstObjectByType<TimeManager>();
@@ -40,7 +43,7 @@ public class Result_Input : MonoBehaviour
         var keyboard = Keyboard.current;
         if (!_NameInput.IsActive())
         {
-            if (keyboard.f1Key.wasPressedThisFrame)
+            if (keyboard.spaceKey.wasPressedThisFrame)
             {
                 _NameInput.gameObject.SetActive(true);
                 _NameInput.text = "";
@@ -56,9 +59,6 @@ public class Result_Input : MonoBehaviour
             _NameInput.ActivateInputField();
         }
     }
-    private float _remainingTime;
-    private string _playerName;
-
     //残り時間受け取り
     private void SetRemainingTime(float seconds)
     {
@@ -101,18 +101,13 @@ public class Result_Input : MonoBehaviour
             .Append(_NewRecord_Image.transform.DOScale(Vector3.one * _NewRecord_Animation_Max, _NewRecord_Animation_Duration))
             .SetLoops(-1, LoopType.Yoyo);
         float hue = 0f;
-        _Rainbow_Time = DOTween.To(
-            () => hue,
-            x =>
-            {
-                hue = x;
-                Color c = Color.HSVToRGB(hue, _Saturation, _Value);
-                c.a = _Score_Time_Text.color.a;
-                _Score_Time_Text.color = c;
-            },
-            1f,
-            _CycleDuration
-        )
+        _Rainbow_Time = DOTween.To(() => hue,x =>
+        {
+            hue = x;
+            Color c = Color.HSVToRGB(hue, _Saturation, _Value);
+            c.a = _Score_Time_Text.color.a;
+            _Score_Time_Text.color = c;
+        },1f, _CycleDuration)
         .SetEase(Ease.Linear)
         .SetLoops(-1, LoopType.Restart);
     }
@@ -147,6 +142,13 @@ public class Result_Input : MonoBehaviour
             _Ranking_Control.UpdateRanking(test, _playerName);
         }
         _BackButton.gameObject.SetActive(true);
+    }
+    public void Back_Button()
+    {
+        _NameInput.gameObject.SetActive(true);
+        _NameInput.text = "";
+        UpdateRemainingTime();
+
     }
     //public void Test()
     //{

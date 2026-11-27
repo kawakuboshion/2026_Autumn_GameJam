@@ -11880,7 +11880,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0162adbbcfdad3842bcc3cb6bc910076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  IsPlaying: 0
+  IsPlaying: 1
   speed: 5
   radius: 0.5
   turnSpeed: 10

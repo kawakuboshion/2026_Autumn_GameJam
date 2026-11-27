@@ -1,20 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class VolumeControl : MonoBehaviour
 {
     [SerializeField] private AudioMixer audioMixer;
-    [SerializeField] private string paramName = "MyExposedParam";   // ミキサーで公開した名前
+    [SerializeField] private string paramName = "BGMVolume";   // ミキサーで公開した名前
+    [SerializeField] private string saveKey = "BGMVolume";     // 保存する名前（BGMとSEで分ける）
+    [SerializeField] private Image levelImage;                 // バッテリーの画像
+    [SerializeField] private List<Sprite> levelSprites = new List<Sprite> { };   // 消音, 1, 2, 3, 4, 5 の順
 
-    // 5段階の音量（0〜1）。0 / 25 / 50 / 75 / 100 %
-    private List<float> volumeList = new List<float> { 0f, 0.25f, 0.5f, 0.75f, 1.0f };
+    // 6段階の音量。0 / 20 / 40 / 60 / 80 / 100 %
+    private List<float> volumeList = new List<float> { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
 
-    private int level = 4;   // 0〜4
+    private int level = 5;   // 0〜5
 
     private void Start()
     {
-        level = PlayerPrefs.GetInt("VolumeLevel", 4);
+        level = PlayerPrefs.GetInt(saveKey, 5);
         ApplyVolume();
     }
 
@@ -23,52 +27,44 @@ public class VolumeControl : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    // 段階を直接指定する（0〜4）。VolumeButton から呼ばれる
+    // 段階を指定する（0〜5）。VolumeButton から呼ばれる
     public void SetLevel(int newLevel)
     {
         if (newLevel < 0)
         {
             return;
         }
-        if (newLevel > 4)
+        if (newLevel > 5)
         {
             return;
         }
+
+        // 20%のときにもう一度1を押したら消音
+        if (newLevel == 1 && level == 1)
+        {
+            newLevel = 0;
+        }
+
         level = newLevel;
         ApplyVolume();
-    }
-
-    // ＋ボタン用
-    public void LevelUp()
-    {
-        if (level < 4)
-        {
-            level = level + 1;
-            ApplyVolume();
-        }
-    }
-
-    // −ボタン用
-    public void LevelDown()
-    {
-        if (level > 0)
-        {
-            level = level - 1;
-            ApplyVolume();
-        }
     }
 
     private void ApplyVolume()
     {
         float volume = volumeList[level];
-        float dB = -80f;   
+        float dB = -80f;   // 0%は無音
         if (volume > 0f)
         {
             dB = Mathf.Log10(volume) * 20f;
         }
-
         audioMixer.SetFloat(paramName, dB);
 
-        PlayerPrefs.SetInt("VolumeLevel", level);
+        // 画像を今の段階に合わせる
+        if (levelImage != null && level < levelSprites.Count)
+        {
+            levelImage.sprite = levelSprites[level];
+        }
+
+        PlayerPrefs.SetInt(saveKey, level);
     }
 }

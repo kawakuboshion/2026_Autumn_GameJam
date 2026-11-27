@@ -2324,13 +2324,14 @@ GameObject:
   - component: {fileID: 1831347926}
   - component: {fileID: 1831347925}
   - component: {fileID: 1831347924}
+  - component: {fileID: 1831347927}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1831347923
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2348,7 +2349,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -841, y: -379}
-  m_SizeDelta: {x: 650.8, y: 400}
+  m_SizeDelta: {x: 650, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1831347924
 MonoBehaviour:
@@ -2456,6 +2457,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1831347922}
   m_CullTransparentMesh: 1
+--- !u!114 &1831347927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831347922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963ac78b9b4518c4db2ef6c3470094b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Button_OnMouse
+  _Scale_Up_Size: 1.2
+  _Scale_Down_Size: 1
+  _Scale_Up_Duration: 0.2
 --- !u!1 &1862850864
 GameObject:
   m_ObjectHideFlags: 0

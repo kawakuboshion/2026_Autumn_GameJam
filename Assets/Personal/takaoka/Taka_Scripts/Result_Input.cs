@@ -119,7 +119,7 @@ public class Result_Input : MonoBehaviour
             }
             else
             {
-                _playerName = "NANASHINO_SAN";
+                _playerName = "NANASHINO";
             }
         }
         if(_playerName.Length > 10)

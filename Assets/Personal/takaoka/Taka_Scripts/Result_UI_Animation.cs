@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-using UnityEngine.InputSystem;
-
 public class Result_UI_Animation : MonoBehaviour
 {
     [Header("UI Animation Settings")]

@@ -23,19 +23,18 @@ public class Result_Input : MonoBehaviour
     [SerializeField] private Button _BackButton;
     [Header("Ranking Control")]
     [SerializeField] private Ranking_Control _Ranking_Control;
+    [Header("Time Manager")]
+    [SerializeField] private TimeManager _TimeManager;
     [Header("Debug")]
     [SerializeField] private float test = 10f;
 
-    private TimeManager _TimeManager;
     private Tween _NewRecord_Animation;
     private Tween _Rainbow_Time;
 
     private float _remainingTime;
     private string _playerName;
-    private void Awake()
+    private void Start()
     {
-        _TimeManager = FindFirstObjectByType<TimeManager>();
-
         UpdateRemainingTime();
     }
     private void Update()

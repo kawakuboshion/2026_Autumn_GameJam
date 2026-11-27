@@ -14,4 +14,11 @@ public class SceneChanger : MonoBehaviour
     {
         SceneManager.LoadScene("TitleScene");
     }
+
+    // タイトルのEXITボタン用（エディタでは終了しないので Debug.Log で確認）
+    public void QuitGame()
+    {
+        Debug.Log("QuitGame");
+        Application.Quit();
+    }
 }

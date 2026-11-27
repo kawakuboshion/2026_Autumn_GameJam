@@ -7,8 +7,8 @@ public class VolumeControl : MonoBehaviour
     [SerializeField] private AudioMixer audioMixer;
     [SerializeField] private string paramName = "MyExposedParam";   // ミキサーで公開した名前
 
-    // 5段階の音量（0〜1）。好きな値に変えてOK
-    private List<float> volumeList = new List<float> { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
+    // 5段階の音量（0〜1）。0 / 25 / 50 / 75 / 100 %
+    private List<float> volumeList = new List<float> { 0f, 0.25f, 0.5f, 0.75f, 1.0f };
 
     private int level = 4;   // 0〜4
 
@@ -23,7 +23,7 @@ public class VolumeControl : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    // 段階を直接指定する（0〜4）
+    // 段階を直接指定する（0〜4）。VolumeButton から呼ばれる
     public void SetLevel(int newLevel)
     {
         if (newLevel < 0)
@@ -60,9 +60,13 @@ public class VolumeControl : MonoBehaviour
 
     private void ApplyVolume()
     {
-        // 0〜1の値をdBに変換してミキサーに渡す
         float volume = volumeList[level];
-        float dB = Mathf.Log10(volume) * 20f;
+        float dB = -80f;   
+        if (volume > 0f)
+        {
+            dB = Mathf.Log10(volume) * 20f;
+        }
+
         audioMixer.SetFloat(paramName, dB);
 
         PlayerPrefs.SetInt("VolumeLevel", level);

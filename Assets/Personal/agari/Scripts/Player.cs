@@ -53,7 +53,8 @@ public class Player : MonoBehaviour
             if (isMoving)
             {
                 isStopping = false;
-                animator.SetFloat("MoveSpeed", 1f);
+                animator.SetBool("Walking", true);
+                //Debug.Log("true");
             }
             else
             {
@@ -66,7 +67,8 @@ public class Player : MonoBehaviour
 
                 if (now >= stopTime)
                 {
-                    animator.SetFloat("MoveSpeed", 0f);
+                    animator.SetBool("Walking", false);
+                    //Debug.Log("false");
                 }
             }
         }

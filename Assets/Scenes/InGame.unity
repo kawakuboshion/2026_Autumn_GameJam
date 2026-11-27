@@ -793,6 +793,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b1192961c27b7b644ba8949f41c0b0b9, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -931,7 +935,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   IsPlaying: 0
-  speed: 5
+  speed: 6
   radius: 0.5
   turnSpeed: 10
   yawOffset: 90
@@ -1800,8 +1804,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
   _stagePrefabs:
-  - {fileID: 7538531912821406430, guid: d952e2f8e29a90044a675b77d716686b, type: 3}
-  - {fileID: 7538531912821406430, guid: d952e2f8e29a90044a675b77d716686b, type: 3}
+  - {fileID: 6197052988201542158, guid: 8bcf25802b95170499d7fcd5d845ae64, type: 3}
+  - {fileID: 6197052988201542158, guid: ae2c890fe0d0c924299df04738789b1d, type: 3}
+  - {fileID: 6197052988201542158, guid: 361fe978b99dfd5458d5f7edbb3f9cdc, type: 3}
+  - {fileID: 6197052988201542158, guid: ebcc59e73351358489d587cb0e4ac3ce, type: 3}
+  - {fileID: 6197052988201542158, guid: 8f28d5d390e501e4a99338759e982b27, type: 3}
+  - {fileID: 6197052988201542158, guid: 66c60ed28ac666b4f87fe0e83107fc67, type: 3}
+  - {fileID: 6197052988201542158, guid: 7144e01b3d79bc34f9809d9a325bca18, type: 3}
+  - {fileID: 6197052988201542158, guid: daf5d7f4d7278ff4eaf94f3d512e84d1, type: 3}
+  - {fileID: 6197052988201542158, guid: cca1546a96be11a478af2b2003f5762b, type: 3}
+  - {fileID: 6197052988201542158, guid: 48d6bd4c02526bf4798c475071d76b33, type: 3}
   _player: {fileID: 276863031}
   _stageOrigin: {fileID: 995629784}
   _onAllStagesCleared:

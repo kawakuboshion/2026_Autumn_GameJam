@@ -18,6 +18,7 @@ public class GateManager : MonoBehaviour
             for(int j = 0; j < gates.Count; j++)
             {
                 gateButtons[i].OnPressed += gates[j].ChangeDoorState;
+                Debug.Log("a");
             }
         }
     }

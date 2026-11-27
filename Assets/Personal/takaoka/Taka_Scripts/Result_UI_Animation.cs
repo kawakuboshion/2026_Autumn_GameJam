@@ -31,6 +31,7 @@ public class Result_UI_Animation : MonoBehaviour
         _Congratulation_Image.gameObject.SetActive(true);
 
         _Congratulation_DO = DOTween.Sequence()
+            .AppendInterval(0.25f)
             .Append(_Congratulation_Image.rectTransform.DOScale(Vector3.one * _C_Image_Second_Size, _First_Animation_Duration).SetEase(Ease.InOutQuad))
             .Join(_Congratulation_Image.rectTransform.DOShakeAnchorPos(1.0f, new Vector3(50f, 50f, 0f), 10, 90f, false, true).SetEase(Ease.InOutSine)).SetDelay(0.25f)
             .AppendInterval(0.5f)

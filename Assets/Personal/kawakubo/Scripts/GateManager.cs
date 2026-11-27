@@ -8,11 +8,6 @@ public class GateManager : MonoBehaviour
     private List<ButtonOperatedGate> gates;
     private List<GateButton> gateButtons;
 
-    private void Start()
-    {
-        Initialize();
-    }
-
     public void Initialize()
     {
         gates = FindObjectsByType<ButtonOperatedGate>().ToList();

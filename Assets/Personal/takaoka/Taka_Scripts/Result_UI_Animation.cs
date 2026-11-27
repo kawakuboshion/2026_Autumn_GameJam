@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using UnityEngine.InputSystem;
 
 public class Result_UI_Animation : MonoBehaviour
 {
@@ -23,13 +24,17 @@ public class Result_UI_Animation : MonoBehaviour
     private Tween _Congratulation_DO;
     private void Awake()
     {
-        _Congratulation_Image.transform.localScale = Vector3.one * _C_Image_First_Size;
-        _Congratulation_Image.gameObject.SetActive(true);
-
         Animation();
     }
     private void Animation()
     {
+        _Congratulation_Image.transform.localScale = Vector3.one * _C_Image_First_Size;
+        _Congratulation_Image.rectTransform.anchoredPosition = Vector3.zero;
+        _Back_Image.color = Color.white;
+        _Result_UI.gameObject.SetActive(false);
+        _Result_Scripts.SetActive(false);
+        _Congratulation_Image.gameObject.SetActive(true);
+
         _Congratulation_DO = DOTween.Sequence()
             .Append(_Congratulation_Image.rectTransform.DOScale(Vector3.one * _C_Image_Second_Size, _First_Animation_Duration).SetEase(Ease.InOutQuad))
             .Join(_Congratulation_Image.rectTransform.DOShakeAnchorPos(1.0f, new Vector3(50f, 50f, 0f), 10, 90f, false, true).SetEase(Ease.InOutSine)).SetDelay(0.25f)
@@ -45,9 +50,11 @@ public class Result_UI_Animation : MonoBehaviour
                 _Result_Scripts.SetActive(true);
             })
             .Join(_Result_UI.rectTransform.DOScale(Vector3.one, _Result_Animation_Duration).SetEase(Ease.InOutSine))
-            .OnComplete(() =>
-            {
-                this.gameObject.SetActive(false);
-            });
+            .Play();
+    }
+    public void RestartAnimation()
+    {
+        _Congratulation_DO.Kill();
+        Animation();
     }
 }

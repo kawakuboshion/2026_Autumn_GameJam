@@ -7,6 +7,6 @@ public class WarningLight : MonoBehaviour
 
     void Update()
     {
-        transform.RotateAround(center.position, Vector3.up, rotateSpeed);
+        transform.RotateAround(center.position, Vector3.up, rotateSpeed * Time.deltaTime);
     }
 }

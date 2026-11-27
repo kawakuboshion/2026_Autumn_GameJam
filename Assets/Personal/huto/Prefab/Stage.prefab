@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4570923776170876992}
   - component: {fileID: 7538531912821406430}
+  - component: {fileID: 7818379825133219863}
   m_Layer: 0
   m_Name: Stage
   m_TagString: Untagged
@@ -48,6 +49,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StagePrefab
   _spawnPoint: {fileID: 1191785978483217842}
   _goal: {fileID: 7325242282945929626}
+--- !u!114 &7818379825133219863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189581692455658218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5778e2726cf60a446a7e252d62aeef8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GateManager
 --- !u!1 &1591798628527702390
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f4c8c4717c10ae4c97192e73b597e21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageGoal
+  _gateManager: {fileID: 7818379825133219863}
 --- !u!1 &8111392763776916459
 GameObject:
   m_ObjectHideFlags: 0
@@ -3570,6 +3584,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2219937789692841078}
     m_Modifications:
+    - target: {fileID: 2694723621410879513, guid: 105a99bea28aa304cbeda34d6e6ce743, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2694723621410879513, guid: 105a99bea28aa304cbeda34d6e6ce743, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2694723621410879513, guid: 105a99bea28aa304cbeda34d6e6ce743, type: 3}
+      propertyPath: m_Color.r
+      value: 0.0126776695
+      objectReference: {fileID: 0}
+    - target: {fileID: 2928454488596265842, guid: 105a99bea28aa304cbeda34d6e6ce743, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6bc3423f13e39c44dbb929f2edc89781, type: 2}
     - target: {fileID: 3720828331260779175, guid: 105a99bea28aa304cbeda34d6e6ce743, type: 3}
       propertyPath: m_Name
       value: StageGate

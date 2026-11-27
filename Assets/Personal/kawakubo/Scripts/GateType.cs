@@ -2,5 +2,6 @@ public enum GateType
 {
     Red,
     Blue,
-    Goal
+    Green,
+    Yellow,
 }

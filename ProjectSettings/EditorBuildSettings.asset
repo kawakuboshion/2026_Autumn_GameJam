@@ -9,8 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Personal/agari/TitleScene.unity
+    path: Assets/Scenes/TitleScene.unity
     guid: 89e85bd98a780074080929d5e0957d28
+  - enabled: 1
+    path: Assets/Scenes/InGame.unity
+    guid: 72fba0f4c9bbf71419675646c05021c8
   - enabled: 1
     path: Assets/Personal/agari/agari.unity
     guid: e0af8788744839049b563c0c9288f9f8

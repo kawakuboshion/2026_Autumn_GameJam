@@ -42,6 +42,9 @@ public class StartCountdown : MonoBehaviour
     [Tooltip("スタートが消えるまでの時間")]
     [SerializeField, Min(0.01f)] private float fadeOutDuration = 0.5f;
 
+    [Tooltip("動きを止めるための参照")]
+    [SerializeField] private Player _player;
+
     private Vector3 baseScale;
     private Sequence countdownAnimation;
 
@@ -140,5 +143,6 @@ public class StartCountdown : MonoBehaviour
     private void StartGame()
     {
         timeManager.StartMeasurement();
+        _player.IsPlaying = true;
     }
 }

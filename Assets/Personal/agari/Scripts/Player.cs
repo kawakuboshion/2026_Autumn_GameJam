@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public bool IsPlaying = false;
     [SerializeField] private float speed = 5f;
     [SerializeField] private float radius = 0.5f;
     [SerializeField] private float turnSpeed = 10f;   // 向きを変える速さ（大きいほど速く向く）
@@ -12,8 +13,8 @@ public class Player : MonoBehaviour
     private PlayerInput playerInput;
     private string lastKey = "";
 
-    private bool isStopping = false;   
-    private float stopTime = 0f;       
+    private bool isStopping = false;
+    private float stopTime = 0f;
 
     void Start()
     {
@@ -22,6 +23,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (!IsPlaying) return;
         Vector2 move = playerInput.actions["Move"].ReadValue<Vector2>();
 
         // A で X 増加、D で X 減少、W で Z 減少、S で Z 増加になるよう符号を反転

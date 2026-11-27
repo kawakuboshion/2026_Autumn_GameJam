@@ -2518,11 +2518,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Result_UI_Animation
   _Congratulation_Image: {fileID: 774428200}
   _C_Image_First_Size: 2
-  _First_Animation_Duration: 0.5
+  _First_Animation_Duration: 1
   _C_Image_Second_Size: 1
   movePosition: {x: 0, y: 450, z: 0}
   _C_Image_Move_Third_Size: 0.5
-  _Move_Animation_Duration: 1
+  _Move_Animation_Duration: 1.25
   _Back_Image: {fileID: 456948027}
   _Back_Image_Color: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 1}
   _Back_Animation_Duration: 1

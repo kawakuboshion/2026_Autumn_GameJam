@@ -4,6 +4,7 @@ using UnityEngine.Events;
 
 public sealed class StageManager : MonoBehaviour
 {
+    public int StageIndex => _stageIndex;
     [SerializeField] private List<StagePrefab> _stagePrefabs = new List<StagePrefab>();
     [SerializeField] private Player _player;
     [SerializeField] private Transform _stageOrigin;
@@ -51,6 +52,7 @@ public sealed class StageManager : MonoBehaviour
         if (_stageIndex == _stagePrefabs.Count - 1)
         {
             _onAllStagesCleared.Invoke();
+            Debug.Log("終わったよ");
             return;
         }
 

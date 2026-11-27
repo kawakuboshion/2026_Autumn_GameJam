@@ -56,7 +56,6 @@ public class AudioManager : MonoBehaviour
 
     public void PlayBGM(AudioClip clip)
     {
-<<<<<<< HEAD
         if (bgmSource == null)
         {
             return;
@@ -67,10 +66,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-=======
         if (clip == null) return; 
->>>>>>> ce30dfae9283a945214c1238c53ffce78836c395
-        // 同じ曲が流れているときは最初からやり直さない
         if (bgmSource.clip == clip) return;
         bgmSource.clip = clip;
         bgmSource.Play();

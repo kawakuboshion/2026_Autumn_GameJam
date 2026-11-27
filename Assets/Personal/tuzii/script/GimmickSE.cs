@@ -8,7 +8,6 @@ using UnityEngine;
 public class GimmickSE : MonoBehaviour
 {
     [SerializeField] private StageManager stageManager;
-    [SerializeField] private AudioSource seSource;
 
     [Tooltip("ドアのボタンを押したときに鳴らす効果音")]
     [SerializeField] private AudioClip gateButtonClip;
@@ -94,7 +93,7 @@ public class GimmickSE : MonoBehaviour
     /// </summary>
     private void OnLightningWallHit()
     {
-        seSource.PlayOneShot(stunClip);
+        AudioManager.Instance.PlaySE(stunClip);
     }
 
     /// <summary>
@@ -103,7 +102,7 @@ public class GimmickSE : MonoBehaviour
     /// <param name="type">押されたボタンの種類(今は使わない)</param>
     private void OnGateButtonPressed(GateType type)
     {
-        seSource.PlayOneShot(gateButtonClip);
+        AudioManager.Instance.PlaySE(gateButtonClip);
     }
 
     /// <summary>
@@ -128,7 +127,7 @@ public class GimmickSE : MonoBehaviour
         // 入口と出口が同じフレームで変わるので、何個変わっても1回だけ鳴らす
         if (isStarted)
         {
-            seSource.PlayOneShot(warpClip);
+            AudioManager.Instance.PlaySE(warpClip);
         }
     }
 }

@@ -617,7 +617,7 @@ MonoBehaviour:
   radius: 0.5
   turnSpeed: 10
   yawOffset: 90
-  animator: {fileID: 0}
+  animator: {fileID: 68167593}
 --- !u!95 &68167593
 Animator:
   serializedVersion: 7

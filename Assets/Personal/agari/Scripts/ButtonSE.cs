@@ -4,10 +4,9 @@ using UnityEngine.UI;
 
 public class ButtonSE : MonoBehaviour, IPointerEnterHandler
 {
-    [SerializeField] private AudioSource seSource;   // SE用のAudioSource（OutputはSEグループ）
-    [SerializeField] private AudioClip hoverClip;    // マウスを乗せたときのSE
-    [SerializeField] private AudioClip pushClip;     // 押したときのSE
-
+    [SerializeField] private AudioSource seSource;   
+    [SerializeField] private AudioClip hoverClip;    
+    [SerializeField] private AudioClip pushClip;     
     private Button myButton;
 
     private void Start()

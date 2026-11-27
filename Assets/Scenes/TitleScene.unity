@@ -1696,7 +1696,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4416d03feb302a246910c141267999fa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: eb61f4fe731db8842b040239014c53ae, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2489,6 +2489,7 @@ GameObject:
   - component: {fileID: 732543985}
   - component: {fileID: 732543984}
   - component: {fileID: 732543988}
+  - component: {fileID: 732543989}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -2513,7 +2514,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -285.8, y: 608}
+  m_AnchoredPosition: {x: -328, y: 557}
   m_SizeDelta: {x: 512, y: 288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &732543984
@@ -2559,19 +2560,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 732543985}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SceneChanger, Assembly-CSharp
-        m_MethodName: GoToGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &732543985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2624,6 +2613,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonTween
   target: {fileID: 1517518785}
   shrinkRate: 0.9
+--- !u!114 &732543989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732543982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba14e3ddb5a965144b9be5e8296c4a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeButton
+  _sceneName: InGame
 --- !u!1 &785899979
 GameObject:
   m_ObjectHideFlags: 0
@@ -2637,6 +2639,7 @@ GameObject:
   - component: {fileID: 785899983}
   - component: {fileID: 785899982}
   - component: {fileID: 785899981}
+  - component: {fileID: 785899985}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -2721,19 +2724,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 785899983}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SceneChanger, Assembly-CSharp
-        m_MethodName: QuitGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &785899983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2772,6 +2763,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785899979}
   m_CullTransparentMesh: 1
+--- !u!114 &785899985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785899979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be954a15cfe61544cbcc395f138e1ca4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuitGameButton
 --- !u!1 &788162656
 GameObject:
   m_ObjectHideFlags: 0
@@ -4134,7 +4137,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a3eff99cff6736b4b9f64e47a78b3800, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 309bee2c2cb61814ba078b35a78ce9a7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5695,8 +5698,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -729, y: 196}
-  m_SizeDelta: {x: 600, y: 440}
+  m_AnchoredPosition: {x: -673, y: 126}
+  m_SizeDelta: {x: 909.5436, y: 643.0752}
   m_Pivot: {x: 0.237, y: 0.227}
 --- !u!114 &1987759400
 MonoBehaviour:
@@ -5732,7 +5735,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2efbd52d8509b774da5609ca63e852da, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d143b3a77baa4a440bea0cb13ef50108, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

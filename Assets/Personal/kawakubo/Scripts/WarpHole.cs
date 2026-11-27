@@ -1,12 +1,14 @@
 using System.Collections;
 using UnityEngine;
-using DG;
+using UnityEngine.UI;
 using DG.Tweening;
 
 public class WarpHole : MonoBehaviour
 {
-    [SerializeField] private WarpHole destination;
-    [SerializeField, Tooltip("プレイヤーが落下する場所")] private Transform ImpactPos;
+    [SerializeField] public WarpHole destination;
+    [SerializeField] private Image image;
+    [SerializeField] private ParticleSystem effect;
+    [SerializeField, Tooltip("プレイヤーが落下する場所")] private Vector3 ImpactPos;
     [SerializeField] private float fallDistance;
 
     [Header("Animation")]
@@ -21,8 +23,15 @@ public class WarpHole : MonoBehaviour
 
         if(!isWarping && !destination.isWarping)
         {
-            StartCoroutine(Warp(other.gameObject));
+            isWarping = true;
             destination.isWarping = true;
+
+            image.color = Color.black;
+            destination.image.color = Color.black;
+
+            effect.Stop();
+
+            StartCoroutine(Warp(other.gameObject));
         }
     }
 
@@ -32,29 +41,29 @@ public class WarpHole : MonoBehaviour
 
         //ワープの範囲外に出るまでワープさせない
         isWarping = false;
+        destination.isWarping = false;
+
+        image.color = Color.white;
+        destination.image.color = Color.white;
+
+        effect.Play();
     }
 
     private IEnumerator Warp(GameObject player)
     {
-        isWarping = true;
-
-        //プレイヤーの移動を止める
-
         //落下地点まで移動させる
-        player.transform.DOMove(ImpactPos.position, moveTime);
+        player.transform.DOMove(ImpactPos, moveTime);
         yield return new WaitForSeconds(moveTime);
 
         //落下
-        player.transform.DOMove(ImpactPos.position + new Vector3(0, fallDistance, 0), fallTime);
+        player.transform.DOMove(ImpactPos + new Vector3(0, fallDistance, 0), fallTime);
         yield return new WaitForSeconds(fallTime);
 
         //ワープ
-        player.transform.position = destination.ImpactPos.position + new Vector3(0, destination.fallDistance, 0);
+        player.transform.position = destination.ImpactPos + new Vector3(0, destination.fallDistance, 0);
 
         //上昇
-        player.transform.DOMove(destination.ImpactPos.position, ascendingTime);
+        player.transform.DOMove(destination.ImpactPos, ascendingTime);
         yield return new WaitForSeconds(ascendingTime);
-
-        isWarping = false;
     }
 }

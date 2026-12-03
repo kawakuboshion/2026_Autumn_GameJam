@@ -11,30 +11,19 @@ public class VolumeControl : MonoBehaviour
     [SerializeField] private Image levelImage;                 // バッテリーの画像
     [SerializeField] private List<Sprite> levelSprites = new List<Sprite> { };   // 消音, 1, 2, 3, 4, 5 の順
 
-    // 6段階の音量。0 / 20 / 40 / 60 / 80 / 100 %
-    private List<float> volumeList = new List<float> { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
-
-    private int level = 5;   // 0〜5
+    private const int MaxLevel = 5;
+    private int level;
 
     private void Start()
     {
-        level = PlayerPrefs.GetInt(saveKey, 5);
+        level = Mathf.Clamp(PlayerPrefs.GetInt(saveKey, MaxLevel), 0, MaxLevel);
         ApplyVolume();
-    }
-
-    private void OnDestroy()
-    {
-        PlayerPrefs.Save();
     }
 
     // 段階を指定する（0〜5）。VolumeButton から呼ばれる
     public void SetLevel(int newLevel)
     {
-        if (newLevel < 0)
-        {
-            return;
-        }
-        if (newLevel > 5)
+        if (newLevel < 0 || newLevel > MaxLevel)
         {
             return;
         }
@@ -47,11 +36,13 @@ public class VolumeControl : MonoBehaviour
 
         level = newLevel;
         ApplyVolume();
+        PlayerPrefs.SetInt(saveKey, level);
+        PlayerPrefs.Save();
     }
 
     private void ApplyVolume()
     {
-        float volume = volumeList[level];
+        float volume = (float)level / MaxLevel;
         float dB = -80f;   // 0%は無音
         if (volume > 0f)
         {
@@ -65,6 +56,5 @@ public class VolumeControl : MonoBehaviour
             levelImage.sprite = levelSprites[level];
         }
 
-        PlayerPrefs.SetInt(saveKey, level);
     }
 }

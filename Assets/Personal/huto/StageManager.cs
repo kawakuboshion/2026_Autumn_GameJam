@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Unityroom.Client;
 
 public sealed class StageManager : MonoBehaviour
 {
@@ -11,6 +12,10 @@ public sealed class StageManager : MonoBehaviour
     [SerializeField] private UnityEvent _onAllStagesCleared = new UnityEvent();
     [SerializeField] private StartCountdown _startCountDown;
     [SerializeField] private TimeManager _timeManager;
+
+    [Header("unityroom Ranking")]
+    [SerializeField] private string _unityroomHmacKey;
+    [SerializeField, Min(1)] private int _unityroomScoreboardId = 1;
 
     private StagePrefab _currentStage;
     private int _stageIndex;
@@ -51,8 +56,12 @@ public sealed class StageManager : MonoBehaviour
 
         if (_stageIndex == _stagePrefabs.Count - 1)
         {
+            _timeManager.Pause();
+            float remainingTime = _timeManager.RemainingTime;
             _onAllStagesCleared.Invoke();
-            Debug.Log("終わったよ");
+            SubmitClearScore(remainingTime);
+            AudioManager.Instance.PlayResultBGM();
+            _player.IsPlaying = false;
             return;
         }
 
@@ -65,6 +74,7 @@ public sealed class StageManager : MonoBehaviour
         }
 
         _isTransitioning = true;
+        _player.IsPlaying = false;
         _timeManager.Pause();
 
         fadeManager.FadePanel(isFadeIN: false, onComplate: () =>
@@ -74,16 +84,49 @@ public sealed class StageManager : MonoBehaviour
             fadeManager.FadePanel(isFadeIN: true, onComplate: () =>
             {
                 _isTransitioning = false;
+                _player.IsPlaying = true;
                 _timeManager.OnStageCleared();
                 _timeManager.Resume();
             });
         });
     }
 
+    private async void SubmitClearScore(float remainingTime)
+    {
+        if (Application.platform != RuntimePlatform.WebGLPlayer ||
+            remainingTime <= 0f || _unityroomScoreboardId < 1 ||
+            string.IsNullOrWhiteSpace(_unityroomHmacKey))
+        {
+            return;
+        }
+
+        try
+        {
+            using var client = new UnityroomClient
+            {
+                HmacKey = _unityroomHmacKey.Trim()
+            };
+            await client.Scoreboards.SendAsync(new()
+            {
+                ScoreboardId = _unityroomScoreboardId,
+                Score = remainingTime
+            });
+        }
+        catch (UnityroomApiException exception)
+        {
+            Debug.LogWarning($"unityroomのスコア送信に失敗しました ({exception.ErrorCode})。", this);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning($"unityroomのスコア送信に失敗しました ({exception.GetType().Name})。", this);
+        }
+    }
+
     private void LoadCurrentStage()
     {
         Transform origin = _stageOrigin != null ? _stageOrigin : transform;
         _currentStage = Instantiate(_stagePrefabs[_stageIndex], origin.position, origin.rotation);
+        AudioManager.Instance?.StopDuplicateGameBGM();
 
         PlacePlayer(_currentStage.SpawnPoint);
         _currentStage.Goal.Initialize(_player.transform);

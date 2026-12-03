@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,6 +7,8 @@ using DG.Tweening;
 
 public class Result_Input : MonoBehaviour
 {
+    private const int MaxPlayerNameLength = 10;
+
     [Header("Remaining Time")]
     [SerializeField] private TextMeshProUGUI _Score_Time_Text;
     [SerializeField] private InputField _NameInput;
@@ -34,6 +37,11 @@ public class Result_Input : MonoBehaviour
     private Tween _Rainbow_Time;
     private float _remainingTime;
     private string _playerName;
+    private void Awake()
+    {
+        _NameInput.onValidateInput = (_, _, character) => char.IsLetterOrDigit(character) ? character : '\0';
+    }
+
     private void Start()
     {
         UpdateRemainingTime();
@@ -117,7 +125,7 @@ public class Result_Input : MonoBehaviour
         {
             _AudioSource.PlayOneShot(_Input_SE);
         }
-        _playerName = _NameInput.text;
+        _playerName = string.Concat(_NameInput.text.Where(char.IsLetterOrDigit).Take(MaxPlayerNameLength));
         if(string.IsNullOrEmpty(_playerName))
         {
             if(Random.Range(0,10) > 2)
@@ -129,11 +137,6 @@ public class Result_Input : MonoBehaviour
                 _playerName = "NANASHINO";
             }
         }
-        if(_playerName.Length > 10)
-        {
-            _playerName = _playerName.Substring(0, 10);
-        }
-
         _NameInput.gameObject.SetActive(false);
         if(_TimeManager != null)
         {

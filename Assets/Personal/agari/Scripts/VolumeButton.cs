@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class VolumeButton : MonoBehaviour
 {
     [SerializeField] private VolumeControl volumeControl;   
-    [SerializeField] private int targetLevel = 4;           // 0=0% 1=25% 2=50% 3=75% 4=100%
+    [SerializeField] private int targetLevel = 5;           // 0〜5
 
     private Button myButton;
 

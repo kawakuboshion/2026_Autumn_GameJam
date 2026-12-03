@@ -43,6 +43,7 @@ public class TimeUpHandler : MonoBehaviour
     {
         // 時間切れのあとにゴールへ入れないように、先に操作を止める
         player.IsPlaying = false;
+        AudioManager.Instance.PlayGameoverBGM();
 
         Transform imageTransform = timeUpImage.transform;
         imageTransform.localScale = Vector3.zero;

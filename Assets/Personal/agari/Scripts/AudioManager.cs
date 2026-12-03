@@ -10,6 +10,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip titleBGM;
     [SerializeField] private AudioClip gameBGM;
     [SerializeField] private AudioClip resultBGM;
+    [SerializeField] private AudioClip gameoverClip;
 
     void Awake()
     {
@@ -28,6 +29,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
         bgmSource.loop = true;
+        bgmSource.playOnAwake = false;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
 
@@ -42,16 +44,28 @@ public class AudioManager : MonoBehaviour
         {
             PlayBGM(titleBGM);
         }
-        else if (scene.name == "agari")
+        else if (scene.name == "InGame")
         {
             PlayBGM(gameBGM);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        Instance = null;
     }
 
     // リザルトを表示するときに呼ぶ
     public void PlayResultBGM()
     {
         PlayBGM(resultBGM);
+    }
+    public void PlayGameoverBGM()
+    {
+        PlayBGM(gameoverClip);
     }
 
     public void PlayBGM(AudioClip clip)
@@ -66,10 +80,28 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        if (clip == null) return; 
-        if (bgmSource.clip == clip) return;
+        if (bgmSource.clip == clip && bgmSource.isPlaying) return;
+
+        bgmSource.Stop();
         bgmSource.clip = clip;
         bgmSource.Play();
+    }
+
+    public void StopDuplicateGameBGM()
+    {
+        if (bgmSource == null) return;
+
+        foreach (AudioSource source in FindObjectsByType<AudioSource>())
+        {
+            if (source == bgmSource || source.clip == null) continue;
+
+            if (source.clip == gameBGM ||
+                (bgmSource.outputAudioMixerGroup != null &&
+                 source.outputAudioMixerGroup == bgmSource.outputAudioMixerGroup))
+            {
+                source.Stop();
+            }
+        }
     }
 
     // ボタンなどのSEを鳴らす

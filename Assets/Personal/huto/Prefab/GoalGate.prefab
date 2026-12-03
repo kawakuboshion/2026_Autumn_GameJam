@@ -172,7 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarningLight
   center: {fileID: 1298499666345535977}
-  rotateSpeed: 1
+  rotateSpeed: 360
 --- !u!1001 &4567319034966517750
 PrefabInstance:
   m_ObjectHideFlags: 0
